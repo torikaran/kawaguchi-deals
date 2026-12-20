@@ -34,6 +34,7 @@ li{margin-bottom:7px;font-size:.92rem;overflow-wrap:anywhere}
 .day{background:var(--event-bg);color:var(--event)}
 .unv{background:var(--warn-bg);color:var(--warn)}
 .c-unit .same{white-space:nowrap}
+summary{cursor:pointer;color:var(--accent);font-size:.86rem;font-weight:600;padding:6px 0}
 .muted{color:var(--muted);font-size:.82rem}
 .price{font-weight:700;white-space:nowrap}
 table{width:100%;border-collapse:collapse;font-size:.85rem}
@@ -132,7 +133,7 @@ function oneStop(day){
 function events(day){
   const e=DATA.events.filter(e=>(!e.from||on(e,day))&&(!e.weekly||e.weekly.includes(dow(day)))&&(!e.monthly||e.monthly.includes(+day.slice(8))));
   const by={};e.forEach(x=>(by[stores(x.stores)]??=[]).push(x));
-  return e.length?'<ul>'+Object.entries(by).map(([n,v])=>`<li><strong>${esc(n)}</strong>：${v.map(e=>`${esc(e.text)}${e.from&&e.to!==day?` <span class="muted">${md(e.to)}まで</span>`:''}${ended(e,day)?' <span class="badge unv">本日は終了</span>':''}${e.unverified?' <span class="badge unv">毎回の企画・今回のチラシでは未確認</span>':''}`).join(' ／ ')}</li>`).join('')+'</ul>':'<p class="empty">この日に当たる催しは見つかっていません。</p>';
+  return e.length?'<ul>'+Object.entries(by).map(([n,v])=>`<li><strong>${esc(n)}</strong>：${v.slice(0,5).map(e=>`${esc(e.text)}${e.from&&e.to!==day?` <span class="muted">${md(e.to)}まで</span>`:''}${ended(e,day)?' <span class="badge unv">本日は終了</span>':''}${e.unverified?' <span class="badge unv">毎回の企画・今回のチラシでは未確認</span>':''}`).join(' ／ ')}${v.length>5?` <span class="muted">ほか${v.length-5}件</span>`:''}</li>`).join('')+'</ul>':'<p class="empty">この日に当たる催しは見つかっていません。</p>';
 }
 function ahead(i){
   const day=DAYS[i],out=[];
@@ -143,11 +144,12 @@ function ahead(i){
   out.sort((a,b)=>b[0]-a[0]);
   return out.length?'<ul>'+out.map(x=>x[1]).join('')+'</ul>':`<p class="empty">${LABEL[i]}より安くなる予告は、確認できたチラシにはありません。</p>`;
 }
+const list=(a,n)=>`<ul>${a.slice(0,n).join('')}</ul>`+(a.length>n?`<details><summary>ほか${a.length-n}品</summary><ul>${a.slice(n).join('')}</ul></details>`:'');
 function highlights(day){
   const a=DATA.deals.filter(d=>['rice','other'].includes(d.cat)&&on(d,day)&&!ended(d,day));
   const k={};a.forEach(d=>(k[d.kind||'米']??=[]).push(d));
-  const o=['米','飲料','調味料','野菜','日配・その他'].filter(x=>k[x]);
-  return o.length?o.map(x=>`<h3>${x==='飲料'?'飲料・箱買い':x}</h3><ul>${k[x].sort((p,q)=>x==='米'?p.price-q.price:0).map(d=>`<li><strong>${esc(stores(d.stores))}</strong>：${esc(d.item)}${d.item.includes(d.size)||/^(1|各1)/.test(d.size)?'':' '+esc(d.size)} <span class="price">${price(d)}</span>（税抜${yen(d.price)}） ${HOT[d.level]} <span class="muted">${term(d)}${d.note?'・'+esc(d.note):''}</span></li>`).join('')}</ul>`).join(''):'<p class="empty">この日の目玉は、まだ確認できたチラシがありません。</p>';
+  const o=['米','飲料','調味料','野菜','魚介','日配・その他'].filter(x=>k[x]);
+  return o.length?o.map(x=>`<h3>${x==='飲料'?'飲料・箱買い':x}</h3>${list(k[x].sort((p,q)=>x==='米'?p.price-q.price:0).map(d=>`<li><strong>${esc(stores(d.stores))}</strong>：${esc(d.item)}${d.item.includes(d.size)||/^(1|各1)/.test(d.size)?'':' '+esc(d.size)} <span class="price">${price(d)}</span>（税抜${yen(d.price)}） ${HOT[d.level]} <span class="muted">${term(d)}${d.note?'・'+esc(d.note):''}</span></li>`),5)}`).join(''):'<p class="empty">この日の目玉は、まだ確認できたチラシがありません。</p>';
 }
 function table(g,day){
   const{main,by}=ranked(g,day);

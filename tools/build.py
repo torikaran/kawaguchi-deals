@@ -28,7 +28,7 @@ for n,d in lines('data/deals.jsonl'):
     if CATS[d['cat']].get('per')=='100g' and not d.get('g') and not d.get('per'): bad('重さ g（か1切あたりの per）が無い')
     if d['cat']=='other' and not d.get('kind'): bad('kind（飲料・調味料など）が無い')
     for s in d['stores']:
-        k=(s,d['cat'],d['item'],d['from'],d['to'])
+        k=(s,d['cat'],d['item'],d['price'],d['from'],d['to'])
         if k in seen: bad(f'{seen[k]}行目と重複')
         seen[k]=n
     if d.get('g'): d['unit']=round(d['price']/d['g']*100,1); d['unitTax']=round(d['tax']/d['g']*100,1)
@@ -39,6 +39,7 @@ for n,d in lines('data/deals.jsonl'):
 for n,e in lines('data/events.jsonl'):
     if not all(s in SID for s in e['stores']): ng.append(f'events {n}行目 店の名前が違う')
     if not('from' in e or 'weekly' in e or 'monthly' in e): ng.append(f'events {n}行目 日付が無い')
+    if 'jm-hatogaya' in e['stores'] and '豚' in e['text']: ng.append(f'events {n}行目 ジャパンミート鳩ヶ谷店の豚肉は載せない')
     events.append(e)
 if ng: sys.exit('NG\n'+'\n'.join(ng))
 cov=json.loads((R/'data/coverage.json').read_text()); last=D(cov['checked'][:10])
