@@ -5,15 +5,13 @@
 
 「今日」は開いた日の日本時間で自動で決まります。順位・🔥ラベル・結論・待ち推奨も、データから自動で作られます。
 
-## 更新の手順（毎朝）
+## 更新の手順
 
-| 順 | やること | コマンド |
-|---|---|---|
-| 1 | チラシの一覧と画像を取る（約30秒） | `python3 -I tools/fetch.py` |
-| 2 | 画像を文字にする（新しい画像だけ） | `uv run --python 3.12 --with pyobjc-framework-Vision --with pyobjc-framework-Quartz python tools/ocr.py` |
-| 3 | 新しい画像（`cache/<日付>/new.txt`）の値段を**画像で確かめて** `data/deals.jsonl` `data/events.jsonl` に足す。読み終えた画像は `data/read.json` に足す | `tools/crop.py`・`tools/halves.py` で拡大 |
-| 4 | 検査してページを作る | `python3 -I tools/build.py` |
-| 5 | 公開する | `git add -A && git commit -m "特売を更新" && git push` |
+1. `bash tools/update.sh`（チラシの取得・文字起こし・新しい画像の一覧）
+2. 新しい画像を見て、`data/deals.jsonl` と `data/events.jsonl` に行を足す
+3. `bash tools/publish.sh`（点検して公開。値段がその店のチラシに無い・ジャパンミートの豚肉・税計算の違い・前の行の書き換えがあると止まる）
+
+AIに頼む時は `GEMINI.md` を読ませる。
 
 ## 決まり
 
