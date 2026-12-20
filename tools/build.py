@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """data/ の特売データを検査して index.html と data/価格履歴.md を作る。  python3 -I tools/build.py
 1つでもおかしければ何も書かずに止まる。"""
-import json,sys,datetime,collections
+import json,re,sys,datetime,collections
 from pathlib import Path
 R=Path(__file__).resolve().parent.parent
 D=datetime.date.fromisoformat
@@ -32,6 +32,10 @@ for n,d in lines('data/deals.jsonl'):
         if k in seen: bad(f'{seen[k]}行目と重複')
         seen[k]=n
     if d.get('g'): d['unit']=round(d['price']/d['g']*100,1); d['unitTax']=round(d['tax']/d['g']*100,1)
+    elif d.get('kind') in('魚介','野菜') and (m:=re.match(r'(\d+)g(?!×)',d['size'])):   # 魚介・野菜も100g当りで比べられるようにする（判定は付けない）
+        d['unit']=round(d['price']/int(m[1])*100,1); d['unitTax']=round(d['tax']/int(m[1])*100,1)
+    if 'unit' not in d and (d['cat'].startswith(('fish','chicken')) or d.get('kind')=='魚介') and (m:=re.search(r'(\d+)(切|枚|尾|本)',d['size']) or re.search(r'(\d+)(切|枚|尾|本)',d['item'])):
+        d['pcs']=m[2]; d['pcTax']=round(d['tax']/int(m[1]),1)                         # 1切あたりの税込（読み取りの per は税込と税抜が混ざるので使わない）
     c=CATS[d['cat']]; v=d.get('unit',d['price'])
     if c.get('hot') and not(CATS[d['cat']].get('per')=='100g' and not d.get('g')): d['level']=2 if v<=c['super'] else 1 if v<=c['hot'] else 0
     else: d['level']=0

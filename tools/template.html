@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>川口市 特売ダッシュボード</title>
+<title>川口市 今日の最安</title>
 <meta name="description" content="埼玉県川口市のスーパー・ドラッグストアの特売を、今日・明日・明後日で比べるページ">
 <style>
 :root{--bg:#f4f6f9;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#5b6b81;--accent:#0f766e;--accent-bg:#e6f4f1;--hot:#c81e1e;--hot-bg:#fee2e2;--event:#1d4ed8;--event-bg:#dbeafe;--warn:#8a4b00;--warn-bg:#fff3d6}
@@ -33,39 +33,51 @@ li{margin-bottom:7px;font-size:.92rem;overflow-wrap:anywhere}
 .hot{background:var(--hot-bg);color:var(--hot)}
 .day{background:var(--event-bg);color:var(--event)}
 .unv{white-space:normal;border-radius:8px;background:var(--warn-bg);color:var(--warn)}
-.c-unit .same{white-space:nowrap}
 summary{cursor:pointer;color:var(--accent);font-size:.86rem;font-weight:600;padding:6px 0}
 .muted{color:var(--muted);font-size:.82rem}
 .price{font-weight:700;white-space:nowrap}
-table{width:100%;border-collapse:collapse;font-size:.85rem}
-th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--border)}
-th{color:var(--muted);font-weight:600;background:#f8fafc;white-space:nowrap}
-tr:last-child td{border-bottom:none}
-.rank{font-weight:800;color:var(--accent);white-space:nowrap}
-td small{display:block;color:var(--muted);font-size:.78rem}
 .empty{color:var(--muted);font-size:.88rem;margin:4px 0}
+h2.sec{font-size:.86rem;color:var(--muted);margin:0 0 6px;padding:0 4px;font-weight:700}
+.list{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.it{border-bottom:1px solid var(--border)}.it:last-child{border-bottom:none}
+.it>summary,.it.none{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;column-gap:10px;align-items:center;padding:10px 12px 10px 14px;color:var(--text);font-weight:400;list-style:none}
+.it>summary::-webkit-details-marker{display:none}
+.it>summary::after{content:"";width:8px;height:8px;border-right:2px solid #94a3b8;border-bottom:2px solid #94a3b8;transform:rotate(45deg);margin-top:-4px}
+.it[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.it[open]>summary{background:#f8fafc}
+.it>summary:focus-visible{outline:3px solid var(--event);outline-offset:-3px}
+.nm{font-size:1.08rem;font-weight:800;line-height:1.35}
+.nm .badge{margin-left:4px;vertical-align:2px}
+.st{font-size:.86rem;font-weight:600;color:var(--accent);line-height:1.4;overflow-wrap:anywhere}
+.ds{font-size:.76rem;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.next{font-size:.78rem;color:var(--event);font-weight:600;line-height:1.45;margin-top:2px}
+.pr{text-align:right;white-space:nowrap}
+.pr b{font-size:1.65rem;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
+.pr i{font-style:normal;font-size:.85rem;font-weight:700}
+.pr small{display:block;font-size:.74rem;color:var(--muted);font-weight:500}
+.it.is-hot .pr b,.it.is-hot .pr i{color:var(--hot)}
+.it.none .nm{color:var(--muted);font-weight:700}.it.none .pr{font-size:.82rem;color:var(--muted)}
+.all{padding:2px 14px 10px;background:#f8fafc}
+.all div.r{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;padding:8px 0;border-top:1px solid var(--border)}
+.all .r .s{font-size:.86rem;font-weight:700;overflow-wrap:anywhere}
+.all .r .p{text-align:right;white-space:nowrap;font-size:.95rem;font-weight:800}
+.all .r .p small{display:block;font-size:.72rem;font-weight:500;color:var(--muted)}
+.all .r.off{opacity:.6}
+.fold>summary{font-size:.95rem;font-weight:700;color:var(--text);padding:0}
+.fold[open]>summary{margin-bottom:10px}
+.one-stop{margin:0}
 footer{font-size:.78rem;color:var(--muted);padding-top:18px}
-@media(min-width:701px){table{table-layout:fixed}.c-rank{width:6%}.c-store{width:22%}.c-item{width:25%}.c-size{width:9%}.c-price{width:11%}.c-unit{width:12%}.c-note{width:15%}}
-@media(max-width:700px){
- .card{padding:14px}
- thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- table,tbody{display:block}
- tr{display:grid;grid-template-columns:2.6em 1fr auto;column-gap:8px;row-gap:2px;padding:10px 0;border-bottom:1px solid var(--border)}
- tr:last-child{border-bottom:none}
- td{border:none;padding:0}
- .c-rank{grid-area:1/1}.c-store{grid-area:2/2/3/4;color:var(--muted)}.c-item{grid-area:1/2;font-weight:600}
- .same{display:none}
- .c-price{grid-area:1/3;text-align:right}.c-size{grid-area:3/2}.c-unit{grid-area:3/3;text-align:right}.c-note{grid-area:4/2/5/4}
-}
+@media(min-width:760px){.cols{columns:2;column-gap:16px}.cols>section{break-inside:avoid;margin-bottom:16px}}
+@media(max-width:759px){.cols{display:flex;flex-direction:column;gap:16px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<div class="head-top"><h1>川口市 特売ダッシュボード</h1><span class="updated" id="updated"></span></div>
+<div class="head-top"><h1>川口市 今日の最安</h1><span class="updated" id="updated"></span></div>
 <div class="tabs" id="tabs" role="tablist" aria-label="日にち"></div>
 </div></header>
 <div class="wrap"><main id="content" role="tabpanel"></main>
-<footer>値段は税込が先、（）の中が税抜です。チラシの掲載をもとにしています。売り切れ・店ごとの違い・掲載後の変更があるため、買う前に店頭で確かめてください。<br>🔥激アツ・🔥🔥超特大は、品目ごとに決めた税抜の基準以下の値段に付けています。</footer></div>
+<footer>大きい数字は税込です。品名を押すと、ほかの店の値段・期間・税抜も出ます。「100g」などは、その量に直した値段です。チラシの掲載をもとにしています。売り切れ・店ごとの違い・掲載後の変更があるため、買う前に店頭で確かめてください。<br>🔥激アツ・🔥🔥超特大は、品目ごとに決めた税抜の基準以下の値段に付けています。</footer></div>
 <noscript><p class="wrap">このページの表示には JavaScript が必要です。</p></noscript>
 <script>
 const DATA=/*DATA*/null;
@@ -103,21 +115,58 @@ function ranked(g,day){
   const a=DATA.deals.filter(d=>g.c.includes(d.cat)&&on(d,day)&&!ended(d,day));
   return{main:a.filter(d=>unit(d)!=null).sort((x,y)=>unit(x)-unit(y)||y.level-x.level||x.tax-y.tax),by:a.filter(d=>unit(d)==null).sort((x,y)=>x.tax-y.tax)};
 }
-const best=(g,day)=>ranked(g,day).main.find(d=>!d.unverified);
 const short=g=>DATA.cats[g.c[0]].short;
-const amount=d=>d.size.replace('・100g当り','').replace('100g当り','100g');
-const plain=d=>d.item.replace(/（[^）]*）/g,'').trim();
 const price=d=>`税込${yen(d.tax)}`;
-const per100=d=>/100g当り/.test(d.size)?`100g ${price(d)}`:d.unit!=null?`${d.size} ${price(d)}・100g約${yen(Math.round(d.unitTax))}`:`${d.size} ${price(d)}`;
 const term=(d)=>d.from===d.to?md(d.to)+'限り':md(d.from)+'〜'+md(d.to);
-// ---- 各章 ----
-function summary(day){
-  const by=new Map();
-  GROUPS.forEach(g=>{const d=best(g,day);if(!d)return;const k=d.stores.join();if(!by.has(k))by.set(k,[]);by.get(k).push([g,d])});
-  const s=[...by.values()].map(v=>({v,p:v.reduce((n,[,d])=>n+(d.level?2+d.level:1),0)})).sort((a,b)=>b.p-a.p).slice(0,5);
-  if(!s.length)return'<p class="empty">この日の特売は、まだ確認できたチラシがありません。</p>';
-  return'<ul>'+s.map(({v})=>`<li>${v.map(([g])=>short(g)).join('・')}なら <strong>${esc(stores(v[0][1].stores))}</strong>（${v.map(([,d])=>esc(plain(d))+' '+per100(d)+FIRE[d.level]+(d.note&&/先着|以上の買い物/.test(d.note)?'※条件あり':'')).join(' ／ ')}）</li>`).join('')+'</ul>'+oneStop(day);
+// ---- 品ごとの最安 ----
+// [見出し, 分類, 品名に入る言葉, 除く言葉, いつも出すか]。上から順に当てはめ、1つの品は最初に合った所に入る（「／」で並ぶ品は全部に入る）
+const pork=['pork_dom','pork_imp'],fish=['fish_raw','fish_heat'],sea=[...fish,'魚介'],veg=['野菜'];
+const bone=/骨付|骨つき|手羽/;
+const SECS=[
+ {t:'肉',n:'豚肉は、ジャパンミート鳩ヶ谷店を入れていません。',rows:[
+  ['鶏むね',['chicken_breast'],/./,bone,1],['鶏もも（国産）',['chicken_thigh'],/./,bone,1],['鶏もも（外国産）',['chicken_imp'],/もも|モモ/,bone],
+  ['豚こま・切り落とし',pork,/小間|こま|コマ|切り落|切落/,null,1],['豚ロース',pork,/ロース/,/かたロース|肩ロース/,1],['豚バラ',pork,/ばら|バラ/,/スペアリブ/,1],
+  ['豚肉（ほかの部位）',pork,/./],['鶏の手羽・骨付き',['chicken_breast','chicken_thigh','chicken_imp'],bone],['鶏肉（ほか）',['chicken_imp'],/./]]},
+ {t:'卵・加工肉・米',rows:[
+  ['卵',['egg'],/./,null,1],['ウインナー・ソーセージ',['processed'],/ウイ?ンナー|ソーセージ|シャウエッセン|アルトバイエルン|香薫|マスターズ/,null,1],['生ハム',['processed'],/生ハム|ジャンボン/],
+  ['ハム',['processed'],/ハム(?!他)/,/カルパス/],['ベーコン',['processed'],/ベーコン/],['加工肉（ほか）',['processed'],/./],['米 5kg',['rice'],/./,null,1]]},
+ {t:'魚',rows:[
+  ['刺身の盛り合わせ',sea,/盛合|盛り合|寿司種/],['鮭（切り身）',['fish_heat'],/鮭|さけ|サケ|サーモン/,null,1],['サーモン（刺身）',['fish_raw'],/サーモン|鮭/],['まぐろ',sea,/まぐろ|マグロ|鮪/],['かつお',sea,/かつお|カツオ|鰹/],
+  ['ぶり',sea,/ぶり|ブリ|はまち/],['さば',sea,/さば|サバ|鯖/],['たら',sea,/たら|タラ|鱈/,/たらば|たらこ/],['うなぎ',sea,/うなぎ|鰻/],['えび',sea,/えび|エビ|海老/],['かに',sea,/がに|かに|カニ|蟹/],['ほかの魚・貝',sea,/./]]},
+ {t:'野菜・くだもの',price:1,n:'野菜は売り方（1個・1袋・100g）が店で違うので、単純に値段が一番低い物を出しています。',rows:[
+  ['じゃがいも',veg,/じゃがいも|じゃが芋/],['玉ねぎ',veg,/玉ねぎ|たまねぎ|玉葱/],['にんじん',veg,/にんじん|人参/],['大根',veg,/大根|だいこん/],['白菜',veg,/白菜/],['キャベツ',veg,/キャベツ/],['ねぎ',veg,/長ねぎ|ながねぎ|長葱|青ねぎ/],
+  ['ほうれん草・小松菜',veg,/ほうれん|小松菜/],['レタス',veg,/レタス|リーフ/],['ブロッコリー',veg,/ブロッコリー/],['ミニトマト',veg,/ミニトマト/],['トマト',veg,/トマト/,/ミニトマト/],['きゅうり',veg,/きゅうり/],['なす',veg,/なす/],['ピーマン',veg,/ピーマン/],
+  ['かぼちゃ',veg,/かぼちゃ/],['さつまいも',veg,/さつまいも|さつま芋/],['れんこん',veg,/れんこん/],['きのこ',veg,/しめじ|えのき|しいたけ|まいたけ|エリンギ/],['アボカド',veg,/アボカド/],['バナナ',veg,/バナナ/],['みかん',veg,/みかん/],['りんご',veg,/りんご/],['いちご',veg,/いちご/],['ほかの野菜・くだもの',veg,/./]]}];
+SECS.forEach(s=>s.rows.forEach(r=>r.deals=[]));
+DATA.deals.forEach(d=>{const k=d.cat==='other'?d.kind:d.cat;
+  for(const s of SECS){let hit=false;
+    for(const r of s.rows){if(!r[1].includes(k)||!r[2].test(d.item)||(r[3]&&r[3].test(d.item)))continue;
+      if(hit&&/^(ほか|.*（ほか)/.test(r[0]))continue;
+      r.deals.push(d);hit=true;if(!(s.price?/[／・]/:/／/).test(d.item))break}
+    if(hit)break}});
+// 比べ方：0＝100g当り（卵・米は1つの値段）、1＝1切当り、2＝パックの値段
+const basis=(d,s)=>s.price?0:d.unit!=null||DATA.cats[d.cat].per==='pack'&&d.cat!=='other'?0:d.pcTax!=null?1:2;
+const val=(d,s)=>s.price?d.tax:basis(d,s)===1?d.pcTax:basis(d,s)===2?d.tax:d.unitTax??d.tax;
+const per=(d,s)=>s.price?d.size.replace(/当り$/,''):basis(d,s)===1?'1'+d.pcs:basis(d,s)===2?d.size:d.cat==='egg'?(d.item.match(/\d+個/)||['10個'])[0]:d.cat==='rice'?'5kg':'100gあたり';
+const exact=(d,s)=>Math.abs(val(d,s)-d.tax)<.1;
+const num=(d,s)=>Math.floor(val(d,s)+.001).toLocaleString();
+function rowsOf(r,s,day){
+  const a=r.deals.filter(d=>on(d,day)&&!ended(d,day)).sort((x,y)=>basis(x,s)-basis(y,s)||val(x,s)-val(y,s)||x.tax-y.tax);
+  return a.filter(d=>!(d.item.includes('／')&&a.some(x=>x!==d&&!x.item.includes('／')&&x.tax===d.tax&&x.from===d.from&&x.stores.join()===d.stores.join())));
 }
+const top1=(r,s,day)=>rowsOf(r,s,day).find(d=>!d.unverified);
+const cond=d=>d.note&&/以上の買い物|先着|限定/.test(d.note)?'<span class="badge unv">条件あり</span>':'';
+function itemRow(r,s,day){
+  const a=rowsOf(r,s,day),b=top1(r,s,day);
+  let n,nd;[add(day,1),add(day,2)].forEach(x=>{const d=top1(r,s,x);if(d&&(!b||basis(d,s)===basis(b,s)&&val(d,s)<val(b,s))&&(!n||basis(d,s)===basis(n,s)&&val(d,s)<val(n,s))){n=d;nd=x}});
+  const i=DAYS.indexOf(nd),when=i>0?LABEL[i]:mdw(nd||day);
+  const next=n&&(!s.price||!b||per(n,s)===per(b,s))?`<div class="next">${when}${b?'もっと安い':'あり'}：${per(n,s)} ${num(n,s)}円 ${esc(stores(n.stores))} ${cond(n)}</div>`:'';
+  if(!b&&!a.length)return r[4]||next?`<div class="it none"><div><div class="nm">${r[0]}</div>${next}</div><div class="pr">${LABEL[DAYS.indexOf(day)]}の特売なし</div></div>`:'';
+  const t=b||a[0],pc=basis(t,s)===0&&!s.price&&!/^ほか/.test(r[0])&&a.find(d=>basis(d,s)===1&&d.pcs==='切');
+  return`<details class="it${t.level?' is-hot':''}"><summary><div><div class="nm">${r[0]}${t.level?` <span class="badge hot">${FIRE[t.level]}</span>`:''}</div><div class="st">${esc(stores(t.stores))}</div><div class="ds">${esc(t.item)}${exact(t,s)?'':` <b>${esc(t.size)} ${num({...t,unit:null,pcTax:null},{price:1})}円</b>`} ${t.unverified?'<span class="badge unv">前回の記録・今回は未確認</span>':cond(t)}</div>${pc?`<div class="ds">切り身1切なら 約${num(pc,s)}円（${esc(stores(pc.stores))}）</div>`:''}${next}</div><div class="pr"><b>${num(t,s)}</b><i>円</i><small>${esc(per(t,s))}</small></div></summary><div class="all">${a.map(d=>`<div class="r"><div><div class="s">${esc(stores(d.stores))} ${HOT[d.level]}</div><div class="ds">${esc(d.item)}・${esc(d.size)}</div><div class="ds">${term(d)}${d.note?'・'+esc(d.note):''}${d.unverified?' <span class="badge unv">前回の記録・今回は未確認</span>':''}</div></div><div class="p">${exact(d,s)?'':'約'}${num(d,s)}円<small>${esc(per(d,s))}</small><small>${exact(d,s)?'':`売値${yen(d.tax)}・`}税抜${yen(d.price)}</small></div></div>`).join('')}</div></details>`;
+}
+const items=day=>SECS.map(s=>{const x=s.rows.map(r=>itemRow(r,s,day)).join('');return x?`<section><h2 class="sec">${s.t}</h2><div class="list">${x}</div>${s.n?`<p class="muted" style="margin:4px 4px 0">${s.n}</p>`:''}</section>`:''}).join('');
+// ---- そのほかの章 ----
 function oneStop(day){
   const sc={};
   const put=(d,p,n)=>d.stores.forEach(i=>{const x=sc[i]??={p:0,n:new Set()};x.p+=p;n&&x.n.add(n)});
@@ -135,30 +184,12 @@ function events(day){
   const by={};e.forEach(x=>(by[stores(x.stores)]??=[]).push(x));
   return e.length?'<ul>'+Object.entries(by).map(([n,v])=>`<li><strong>${esc(n)}</strong>：${v.slice(0,5).map(e=>`${esc(e.text)}${e.from&&e.to!==day?` <span class="muted">${md(e.to)}まで</span>`:''}${ended(e,day)?' <span class="badge unv">本日は終了</span>':''}${e.unverified?' <span class="badge unv">毎回の企画・今回のチラシでは未確認</span>':''}`).join(' ／ ')}${v.length>5?` <span class="muted">ほか${v.length-5}件</span>`:''}</li>`).join('')+'</ul>':'<p class="empty">この日に当たる催しは見つかっていません。</p>';
 }
-function ahead(i){
-  const day=DAYS[i],out=[];
-  GROUPS.forEach(g=>{const a=best(g,day);let b,bd;
-    [add(day,1),add(day,2)].forEach(x=>{const d=best(g,x);if(d&&(!b||unit(d)<unit(b))){b=d;bd=x}});
-    if(!b||(a&&unit(b)>=unit(a)))return;
-    out.push([b.level,`<li><span class="badge day">${mdw(bd)}</span> ${/^fish/.test(g.c[0])?short(g)+'の安い品が出る':short(g)+'は待ち推奨'}：<strong>${esc(stores(b.stores))}</strong> ${esc(plain(b))} ${per100(b)}${FIRE[b.level]}${a?` <span class="muted">この日の最安は${esc(stores(a.stores))}の${g.c[0]==='egg'||g.c[0]==='rice'?'':'100g '}税込${yen(a.unitTax??a.tax)}</span>`:` <span class="muted">${LABEL[i]}の特売は未掲載</span>`}${b.note?` <span class="muted">${esc(b.note)}</span>`:''}</li>`])});
-  out.sort((a,b)=>b[0]-a[0]);
-  return out.length?'<ul>'+out.map(x=>x[1]).join('')+'</ul>':`<p class="empty">${LABEL[i]}より安くなる予告は、確認できたチラシにはありません。</p>`;
-}
 const list=(a,n)=>`<ul>${a.slice(0,n).join('')}</ul>`+(a.length>n?`<details><summary>ほか${a.length-n}品</summary><ul>${a.slice(n).join('')}</ul></details>`:'');
 function highlights(day){
-  const a=DATA.deals.filter(d=>['rice','other'].includes(d.cat)&&on(d,day)&&!ended(d,day));
-  const k={};a.forEach(d=>(k[d.kind||'米']??=[]).push(d));
-  const o=['米','飲料','調味料','野菜','魚介','日配・その他'].filter(x=>k[x]);
-  return o.length?o.map(x=>`<h3>${x==='飲料'?'飲料・箱買い':x}</h3>${list(k[x].sort((p,q)=>x==='米'?p.price-q.price:0).map(d=>`<li><strong>${esc(stores(d.stores))}</strong>：${esc(d.item)}${d.item.includes(d.size)||/^(1|各1)/.test(d.size)?'':' '+esc(d.size)} <span class="price">${price(d)}</span>（税抜${yen(d.price)}） ${HOT[d.level]} <span class="muted">${term(d)}${d.note?'・'+esc(d.note):''}</span></li>`),5)}`).join(''):'<p class="empty">この日の目玉は、まだ確認できたチラシがありません。</p>';
-}
-function table(g,day){
-  const{main,by}=ranked(g,day);
-  const c=g.c.map(x=>DATA.cats[x]),rule=c[0].hot?c.map(x=>`${c.length>1?x.name.slice(3,-1)+' ':''}🔥${x.hot.toLocaleString()}円以下・🔥🔥${x.super.toLocaleString()}円以下`).join('／')+(c[0].per==='100g'?'（100g税抜）':'（税抜）'):'';
-  let last=null,rk=0;
-  const row=(d,n)=>`<tr><td class="c-rank rank">${n}</td><td class="c-store">${esc(stores(d.stores))}</td><td class="c-item">${esc(d.item)}</td><td class="c-size">${esc(amount(d))}</td><td class="c-price"><span class="price">${yen(d.tax)}</span><small>税抜${yen(d.price)}</small></td><td class="c-unit">${d.unit!=null?d.g===100?`<span class="same">100g ${yen(d.tax)}</span>`:`100g 約${yen(d.unitTax)}<small>税抜 約${yen(d.unit)}</small>`:esc(d.per??'')}</td><td class="c-note">${HOT[d.level]} ${d.unverified?'<span class="badge unv">前回の記録・今回は未確認</span> ':''}${term(d)}${d.note?`<small>${esc(d.note)}</small>`:''}</td></tr>`;
-  const rows=main.slice(0,5).map((d,i)=>{if(unit(d)!==last){rk=i+1;last=unit(d)}return row(d,rk+'位')}).concat(by.slice(0,3).map(d=>row(d,'—')));
-  const fin=DATA.deals.filter(d=>g.c.includes(d.cat)&&on(d,day)&&ended(d,day));
-  return`<h3>${g.t}<span class="rule">${[g.n,rule].filter(Boolean).join('　')}</span></h3>`+(rows.length?`<table><thead><tr><th class="c-rank">順位</th><th class="c-store">店舗</th><th class="c-item">商品・部位・産地</th><th class="c-size">容量</th><th class="c-price">価格 税込</th><th class="c-unit">単価 税込</th><th class="c-note">期間・備考</th></tr></thead><tbody>${rows.join('')}</tbody></table>`:'<p class="empty">この日の確認できたチラシに、特売の掲載はありません。</p>')+(by.length&&main.length?'<p class="muted">「—」は重さの記載がなく、100g当りで比べられない品です。</p>':'')+fin.map(d=>`<p class="muted">本日は終了：${esc(stores(d.stores))} ${esc(d.item)} 100g 税込${yen(d.tax)}（${esc(d.note)}）</p>`).join('');
+  const a=DATA.deals.filter(d=>d.cat==='other'&&!['野菜','魚介'].includes(d.kind)&&on(d,day)&&!ended(d,day));
+  const k={};a.forEach(d=>(k[d.kind]??=[]).push(d));
+  const o=['飲料','調味料','日配・その他'].filter(x=>k[x]);
+  return o.length?o.map(x=>`<h3>${x==='飲料'?'飲料・箱買い':x}</h3>${list(k[x].map(d=>`<li><strong>${esc(stores(d.stores))}</strong>：${esc(d.item)}${d.item.includes(d.size)||/^(1|各1)/.test(d.size)?'':' '+esc(d.size)} <span class="price">${price(d)}</span>（税抜${yen(d.price)}） ${HOT[d.level]} <span class="muted">${term(d)}${d.note?'・'+esc(d.note):''}</span></li>`),5)}`).join(''):'<p class="empty">この日の目玉は、まだ確認できたチラシがありません。</p>';
 }
 function unknown(day){
   const days=(a,b)=>(Date.parse(b)-Date.parse(a))/864e5,m=new Map();
@@ -175,8 +206,8 @@ const old=Math.round((Date.parse(TODAY)-Date.parse(DATA.checked.slice(0,10)))/86
 function render(i){
   const day=DAYS[i];
   main.innerHTML=(old>=1?`<div class="warn">チラシを最後に確かめたのは${old}日前（${mdw(DATA.checked.slice(0,10))}）です。そのあとに出た特売は入っていません。</div>`:'')+
-  [[`${LABEL[i]} ${mdw(day)}の結論`,summary(day)],['曜日セール・割引・ドラッグストアの特典',events(day)],[`${i===2?'この先':i===1?'明後日から':'明日・明後日'}の予告（待ち推奨）`,ahead(i)],['目玉ピックアップ',highlights(day)],
-   ['カテゴリ別 値段ランキング TOP5',GROUPS.filter(g=>!g.hide).map(g=>table(g,day)).join('')],['確認できなかった店舗・チェーン',unknown(day)]].map(([h,b])=>`<section class="card"><h2>${h}</h2>${b}</section>`).join('');
+  `<div class="cols">${items(day)}</div>`+oneStop(day)+
+  [['ポイント・割引の催し',events(day)],['飲み物・調味料・そのほかの特売',highlights(day)],['確認できなかった店',unknown(day)]].map(([h,b])=>`<details class="card fold"><summary>${h}</summary>${b}</details>`).join('');
   [...tabs.children].forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1});
 }
 DAYS.forEach((d,i)=>{const b=document.createElement('button');b.className='tab';b.type='button';b.setAttribute('role','tab');b.innerHTML=`${LABEL[i]}<small>${mdw(d)}</small>`;b.onclick=()=>{render(i);scrollTo(0,0)};tabs.append(b)});
