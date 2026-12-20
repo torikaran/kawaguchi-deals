@@ -1,0 +1,21 @@
+{"stores": ["aeon-kawaguchi", "aeon-maekawa", "aeon-araijuku"], "text": "お客さま感謝デー：対象カードの利用で食料品などが5%OFF", "monthly": [20, 30]}
+{"stores": ["welcia-asahi5", "welcia-ryoke", "welcia-higashihongo"], "text": "ウエル活の日：WAON POINTの支払いが1.5倍分", "monthly": [20], "unverified": true}
+{"stores": ["belx-asahi"], "text": "日曜朝市（9〜12時）", "weekly": [0], "until": "12:00", "unverified": true}
+{"stores": ["belx-asahi"], "text": "88円均一", "weekly": [2], "unverified": true}
+{"stores": ["seims-hatogaya", "seims-yahatagi", "seims-asahi", "seims-suehiro"], "text": "店内商品1点15%OFFクーポン（カード会員のアプリ限定・期間中1回）", "from": "2026-12-18", "to": "2026-12-20"}
+{"stores": ["summit-aoki", "summit-akai"], "text": "ポイント10倍（現金・ST電子マネー）／5倍（その他キャッシュレス）", "from": "2026-12-20", "to": "2026-12-20"}
+{"stores": ["summit-aoki", "summit-akai"], "text": "米 レジで1割引", "from": "2026-12-19", "to": "2026-12-20"}
+{"stores": ["summit-aoki", "summit-akai"], "text": "ハム・ソーセージ・ベーコン レジで1割引", "from": "2026-12-19", "to": "2026-12-21"}
+{"stores": ["summit-aoki", "summit-akai"], "text": "ひき肉 レジで1割引", "from": "2026-12-21", "to": "2026-12-21"}
+{"stores": ["summit-aoki", "summit-akai"], "text": "ポイント5倍（現金・ST電子マネー）／3倍（その他キャッシュレス）", "from": "2026-12-22", "to": "2026-12-22"}
+{"stores": ["belc-nakaaoki", "belc-maekawa", "belc-sashima"], "text": "ベルクカードのポイント3倍", "from": "2026-12-20", "to": "2026-12-20"}
+{"stores": ["belc-nakaaoki", "belc-maekawa", "belc-sashima"], "text": "79円・99円均一（税抜）", "from": "2026-12-22", "to": "2026-12-23"}
+{"stores": ["comodi-hatogaya", "comodi-aoki", "comodi-ryoke"], "text": "Edy払いでポイント5倍", "from": "2026-12-19", "to": "2026-12-20"}
+{"stores": ["comodi-hatogaya", "comodi-aoki", "comodi-ryoke"], "text": "2日間の均一セール（78円・100円・250円・300円・350円・500円 税抜）", "from": "2026-12-21", "to": "2026-12-22"}
+{"stores": ["yaoko-asahi", "yaoko-skip", "yaoko-honcho"], "text": "塩鮭 レジで20%OFF", "from": "2026-12-20", "to": "2026-12-20"}
+{"stores": ["yaoko-asahi", "yaoko-skip", "yaoko-honcho"], "text": "お刺身 2パック組み合わせ自由で税込1,080円", "from": "2026-12-20", "to": "2026-12-20"}
+{"stores": ["yaoko-asahi", "yaoko-skip", "yaoko-honcho"], "text": "北海道産しほろ牛 レジで20%OFF", "from": "2026-12-19", "to": "2026-12-20"}
+{"stores": ["yaoko-asahi", "yaoko-skip", "yaoko-honcho"], "text": "干物 レジで20%OFF", "from": "2026-12-21", "to": "2026-12-21"}
+{"stores": ["yaoko-asahi", "yaoko-skip", "yaoko-honcho"], "text": "ヤオコーカードのポイント3倍", "from": "2026-12-22", "to": "2026-12-22"}
+{"stores": ["jm-hatogaya"], "text": "月曜はアイスの日：全品半額（メーカー希望小売価格から・1人6点まで・一部除く）", "from": "2026-12-21", "to": "2026-12-21"}
+{"stores": ["sugi-skip", "sugi-hatogaya"], "text": "スギPayの支払いでポイント3倍（毎日）", "from": "2026-12-15", "to": "2026-12-21"}

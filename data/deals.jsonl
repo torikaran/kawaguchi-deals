@@ -1,0 +1,100 @@
+{"cat": "pork_imp", "stores": ["comodi-hatogaya", "comodi-aoki", "comodi-ryoke"], "item": "豚肩ブロック（アメリカ・カナダ産）", "size": "800g以上・100g当り", "price": 89, "tax": 96, "g": 100, "from": "2026-12-19", "to": "2026-12-20"}
+{"cat": "pork_imp", "stores": ["top-yanagisaki"], "item": "三元豚ランプ トンテキ用・モモ（カナダ産）", "size": "100g当り", "price": 99, "tax": 106.92, "g": 100, "from": "2026-12-19", "to": "2026-12-20"}
+{"cat": "pork_imp", "stores": ["top-yanagisaki"], "item": "三元豚バラブロック（メキシコ産）／スペアリブ（カナダ産）大パック", "size": "100g当り", "price": 119, "tax": 128.52, "g": 100, "from": "2026-12-19", "to": "2026-12-20"}
+{"cat": "pork_imp", "stores": ["matsukiyo-shiba"], "item": "豚ロース 生姜焼き用・切り身（輸入）", "size": "100g当り", "price": 108, "tax": 116, "g": 100, "from": "2026-12-18", "to": "2026-12-23"}
+{"cat": "pork_dom", "stores": ["matsukiyo-shiba"], "item": "豚小間切れ（国産）", "size": "100g当り", "price": 118, "tax": 127, "g": 100, "from": "2026-12-18", "to": "2026-12-23"}
+{"cat": "pork_dom", "stores": ["comodi-hatogaya", "comodi-aoki", "comodi-ryoke"], "item": "豚ロース切身（国産）", "size": "4枚以上・100g当り", "price": 179, "tax": 193, "g": 100, "from": "2026-12-20", "to": "2026-12-20"}
+{"cat": "pork_dom", "stores": ["yaoko-asahi", "yaoko-honcho"], "item": "豚小間切（国産・銘柄豚は除く）", "size": "100g当り", "price": 99, "tax": 106.92, "g": 100, "from": "2026-12-21", "to": "2026-12-21"}
+{"cat": "pork_imp", "stores": ["yaoko-asahi", "yaoko-skip", "yaoko-honcho"], "item": "豚ロース 生姜焼用（カナダ産）", "size": "100g当り", "price": 99, "tax": 106.92, "g": 100, "from": "2026-12-21", "to": "2026-12-21"}
+{"cat": "pork_imp", "stores": ["aeon-kawaguchi", "aeon-maekawa"], "item": "豚ロース とんかつ・ソテー用（アメリカ産）", "size": "100g当り", "price": 98, "tax": 105.84, "g": 100, "from": "2026-12-21", "to": "2026-12-22"}
+{"cat": "pork_imp", "stores": ["comodi-hatogaya", "comodi-aoki", "comodi-ryoke"], "item": "豚ローススライス（アメリカ・カナダ産）／豚もも切り落とし（カナダ産）", "size": "500g以上・100g当り", "price": 100, "tax": 108, "g": 100, "from": "2026-12-21", "to": "2026-12-22"}
+{"cat": "pork_imp", "stores": ["top-yanagisaki"], "item": "三元豚ロース 生姜焼き用 特大パック（カナダ・メキシコ産）", "size": "100g当り", "price": 99, "tax": 106.92, "g": 100, "from": "2026-12-22", "to": "2026-12-22"}
+{"cat": "pork_dom", "stores": ["top-yanagisaki"], "item": "豚ロース 生姜焼き用 大パック（国産）", "size": "100g当り", "price": 179, "tax": 193.32, "g": 100, "from": "2026-12-21", "to": "2026-12-21"}
+{"cat": "pork_imp", "stores": ["yaoko-asahi", "yaoko-skip", "yaoko-honcho"], "item": "柔らか豚ロース みそ焼用（外国産）", "size": "100g当り", "price": 118, "tax": 127.44, "g": 100, "from": "2026-12-19", "to": "2026-12-20"}
+{"cat": "chicken_breast", "stores": ["jm-hatogaya"], "item": "若鶏ムネ肉（国産）", "size": "4枚・100g当り", "price": 69, "tax": 75, "g": 100, "from": "2026-12-19", "to": "2026-12-25"}
+{"cat": "chicken_breast", "stores": ["matsukiyo-shiba"], "item": "若どりムネ肉（国産）", "size": "100g当り", "price": 78, "tax": 84, "g": 100, "from": "2026-12-18", "to": "2026-12-23"}
+{"cat": "chicken_breast", "stores": ["summit-aoki", "summit-akai"], "item": "若どりむね肉（国産）", "size": "100g当り", "price": 75, "tax": 81, "g": 100, "from": "2026-12-21", "to": "2026-12-22"}
+{"cat": "chicken_breast", "stores": ["comodi-hatogaya", "comodi-aoki", "comodi-ryoke"], "item": "若鶏ムネ肉（国産・解凍品含む）", "size": "4枚以上・100g当り", "price": 78, "tax": 84, "g": 100, "from": "2026-12-21", "to": "2026-12-22"}
+{"cat": "chicken_breast", "stores": ["aeon-kawaguchi", "aeon-maekawa"], "item": "若どりむね肉（国産）", "size": "100g当り", "price": 78, "tax": 84.24, "g": 100, "from": "2026-12-21", "to": "2026-12-22"}
+{"cat": "chicken_thigh", "stores": ["aeon-kawaguchi", "aeon-maekawa"], "item": "若どりもも肉（国産）", "size": "100g当り", "price": 98, "tax": 105.84, "g": 100, "from": "2026-12-20", "to": "2026-12-20", "note": "朝9時から販売"}
+{"cat": "chicken_thigh", "stores": ["top-yanagisaki"], "item": "若鶏モモ肉 4枚入パック（国産・解凍含む）", "size": "100g当り", "price": 99, "tax": 106.92, "g": 100, "from": "2026-12-19", "to": "2026-12-20"}
+{"cat": "chicken_thigh", "stores": ["comodi-hatogaya", "comodi-aoki", "comodi-ryoke"], "item": "若鶏もも肉（国産・解凍品含む）", "size": "4枚以上・100g当り", "price": 109, "tax": 117, "g": 100, "from": "2026-12-19", "to": "2026-12-20"}
+{"cat": "chicken_thigh", "stores": ["yaoko-asahi", "yaoko-skip", "yaoko-honcho"], "item": "香味どりモモ 唐揚げ・煮物用（国産）", "size": "100g当り", "price": 138, "tax": 149.04, "g": 100, "from": "2026-12-19", "to": "2026-12-20"}
+{"cat": "chicken_thigh", "stores": ["summit-aoki", "summit-akai"], "item": "若どりもも 鍋物・から揚用（国産）", "size": "100g当り", "price": 158, "tax": 170.64, "g": 100, "from": "2026-12-19", "to": "2026-12-21"}
+{"cat": "chicken_thigh", "stores": ["summit-aoki", "summit-akai"], "item": "若どり骨つきもも肉（国産・解凍品）", "size": "100g当り", "price": 168, "tax": 181.44, "g": 100, "from": "2026-12-19", "to": "2026-12-21"}
+{"cat": "chicken_thigh", "stores": ["jm-hatogaya"], "item": "五穀美味鶏モモ肉 2枚（国産・解凍）", "size": "100g当り", "price": 168, "tax": 182, "g": 100, "from": "2026-12-19", "to": "2026-12-25"}
+{"cat": "chicken_imp", "stores": ["jm-hatogaya"], "item": "若鶏モモ肉（ブラジル産・冷凍）", "size": "2kg", "price": 1280, "tax": 1383, "g": 2000, "from": "2026-12-20", "to": "2026-12-20"}
+{"cat": "chicken_imp", "stores": ["jm-hatogaya"], "item": "若鶏ジャンボ骨付きモモ肉 5本（ブラジル産・冷凍）", "size": "100g当り", "price": 79, "tax": 86, "g": 100, "from": "2026-12-19", "to": "2026-12-25"}
+{"cat": "chicken_imp", "stores": ["jm-hatogaya"], "item": "若鶏モモ肉 4枚（ブラジル産・解凍）", "size": "100g当り", "price": 89, "tax": 97, "g": 100, "from": "2026-12-19", "to": "2026-12-25"}
+{"cat": "chicken_imp", "stores": ["comodi-hatogaya", "comodi-aoki", "comodi-ryoke"], "item": "若鶏モモ切り落とし（タイ産・解凍品）", "size": "100g当り", "price": 78, "tax": 84, "g": 100, "from": "2026-12-21", "to": "2026-12-22"}
+{"cat": "chicken_imp", "stores": ["aeon-kawaguchi", "aeon-maekawa"], "item": "若どり手羽さき（ブラジル産・解凍品）", "size": "100g当り", "price": 78, "tax": 84.24, "g": 100, "from": "2026-12-21", "to": "2026-12-21", "note": "朝9時から販売"}
+{"cat": "fish_raw", "stores": ["aeon-kawaguchi", "aeon-maekawa"], "item": "きはだまぐろ 刺身用（解凍）", "size": "100g当り", "price": 298, "tax": 321.84, "g": 100, "from": "2026-12-20", "to": "2026-12-20", "until": "12:00", "note": "朝市・10〜12時"}
+{"cat": "fish_raw", "stores": ["belc-nakaaoki", "belc-maekawa", "belc-sashima"], "item": "まぐろたたき（生食用）", "size": "100g当り", "price": 299, "tax": 323, "g": 100, "from": "2026-12-19", "to": "2026-12-20"}
+{"cat": "fish_raw", "stores": ["jm-hatogaya"], "item": "まぐろたたき", "size": "100g当り", "price": 333, "tax": 360, "g": 100, "from": "2026-12-19", "to": "2026-12-25"}
+{"cat": "fish_raw", "stores": ["top-yanagisaki"], "item": "トラウトサーモン大冊 刺身用（チリ産ほか・解凍）", "size": "100g当り", "price": 350, "tax": 378, "g": 100, "from": "2026-12-19", "to": "2026-12-20"}
+{"cat": "fish_raw", "stores": ["aeon-kawaguchi", "aeon-maekawa"], "item": "めばちまぐろ 刺身用（解凍）", "size": "100g当り", "price": 398, "tax": 429.84, "g": 100, "from": "2026-12-18", "to": "2026-12-20", "note": "朝10時から販売"}
+{"cat": "fish_raw", "stores": ["jm-hatogaya"], "item": "生アトランティックサーモン柵（オーストラリア産ほか）", "size": "100g当り", "price": 450, "tax": 486, "g": 100, "from": "2026-12-19", "to": "2026-12-25"}
+{"cat": "fish_raw", "stores": ["ok"], "item": "なまアトランティックサーモン サク（ノルウェー産）", "size": "100g当り", "price": 458, "tax": 494.64, "g": 100, "from": "2026-12-14", "to": "2026-12-20", "note": "会員の現金払いは税込480.60円"}
+{"cat": "fish_raw", "stores": ["belc-nakaaoki", "belc-maekawa", "belc-sashima"], "item": "活〆ぶり 刺身用（大分県産など・養殖）", "size": "100g当り", "price": 499, "tax": 539, "g": 100, "from": "2026-12-20", "to": "2026-12-20"}
+{"cat": "fish_raw", "stores": ["aeon-kawaguchi", "aeon-maekawa"], "item": "かつおたたき 刺身用", "size": "100g当り", "price": 258, "tax": 278.64, "g": 100, "from": "2026-12-21", "to": "2026-12-22", "note": "朝10時から販売"}
+{"cat": "fish_raw", "stores": ["aeon-kawaguchi", "aeon-maekawa"], "item": "サーモントラウト 刺身用（ペルー産ほか・解凍）", "size": "100g当り", "price": 458, "tax": 494.64, "g": 100, "from": "2026-12-21", "to": "2026-12-22", "note": "朝10時から販売"}
+{"cat": "fish_raw", "stores": ["top-yanagisaki"], "item": "めばち鮪 角切り 生食用（中国産ほか）", "size": "100g当り", "price": 258, "tax": 278.64, "g": 100, "from": "2026-12-22", "to": "2026-12-22"}
+{"cat": "fish_raw", "stores": ["jm-hatogaya"], "item": "天然きはだまぐろ柵 刺身用（台湾・インド洋産ほか・解凍）", "size": "100g当り", "price": 298, "tax": 322, "g": 100, "from": "2026-12-22", "to": "2026-12-22"}
+{"cat": "fish_heat", "stores": ["yaoko-asahi", "yaoko-honcho"], "item": "めかじき（台湾産ほか・解凍）", "size": "100g当り", "price": 238, "tax": 257.04, "g": 100, "from": "2026-12-20", "to": "2026-12-20"}
+{"cat": "fish_heat", "stores": ["ok"], "item": "銀鮭 甘口 切身（チリ産原料）", "size": "100g当り", "price": 259, "tax": 279.72, "g": 100, "from": "2026-12-14", "to": "2026-12-20", "note": "会員の現金払いは税込272.16円"}
+{"cat": "fish_heat", "stores": ["ok"], "item": "めかじき 切身（太平洋産ほか・解凍）", "size": "100g当り", "price": 278, "tax": 300.24, "g": 100, "from": "2026-12-14", "to": "2026-12-20", "note": "会員の現金払いは税込291.60円"}
+{"cat": "fish_heat", "stores": ["summit-aoki", "summit-akai"], "item": "甘口たら（アメリカ産・解凍）", "size": "100g当り", "price": 298, "tax": 321.84, "g": 100, "from": "2026-12-19", "to": "2026-12-21"}
+{"cat": "fish_heat", "stores": ["belc-nakaaoki", "belc-maekawa", "belc-sashima"], "item": "活〆ぶり切身（大分県産など・養殖）", "size": "100g当り", "price": 333, "tax": 360, "g": 100, "from": "2026-12-20", "to": "2026-12-20"}
+{"cat": "fish_heat", "stores": ["aeon-kawaguchi", "aeon-maekawa"], "item": "活〆ぶり切身（宮崎県産ほか・養殖）", "size": "100g当り", "price": 458, "tax": 494.64, "g": 100, "from": "2026-12-20", "to": "2026-12-20"}
+{"cat": "fish_heat", "stores": ["comodi-hatogaya", "comodi-aoki", "comodi-ryoke"], "item": "養殖ぶり切身（国産）", "size": "100g当り", "price": 459, "tax": 495, "g": 100, "from": "2026-12-20", "to": "2026-12-20"}
+{"cat": "fish_heat", "stores": ["summit-aoki"], "item": "塩銀さけ 甘口 4切（チリ産）", "size": "1パック", "price": 777, "tax": 839.16, "from": "2026-12-19", "to": "2026-12-21", "per": "1切 約210円"}
+{"cat": "fish_heat", "stores": ["summit-akai"], "item": "塩銀さけ 甘口 4切（チリ産）", "size": "1パック", "price": 888, "tax": 959.04, "from": "2026-12-19", "to": "2026-12-21", "per": "1切 約240円"}
+{"cat": "fish_heat", "stores": ["aeon-kawaguchi", "aeon-maekawa"], "item": "塩銀鮭 甘塩味 切身 5切（チリ産原料）", "size": "1パック", "price": 890, "tax": 961.2, "from": "2026-12-20", "to": "2026-12-20", "per": "1切 約192円", "note": "朝10時から販売"}
+{"cat": "fish_heat", "stores": ["top-yanagisaki"], "item": "骨取 銀鮭切身 大パック（チリ産・解凍）", "size": "100g当り", "price": 239, "tax": 258.12, "g": 100, "from": "2026-12-21", "to": "2026-12-21"}
+{"cat": "fish_heat", "stores": ["aeon-kawaguchi", "aeon-maekawa"], "item": "めかじき 骨取り切身（解凍）", "size": "100g当り", "price": 258, "tax": 278.64, "g": 100, "from": "2026-12-21", "to": "2026-12-22", "note": "朝10時から販売"}
+{"cat": "fish_heat", "stores": ["summit-aoki", "summit-akai"], "item": "骨取り銀さけ（チリ産・解凍）", "size": "100g当り", "price": 298, "tax": 321.84, "g": 100, "from": "2026-12-21", "to": "2026-12-21"}
+{"cat": "fish_heat", "stores": ["aeon-kawaguchi", "aeon-maekawa"], "item": "銀鮭はらす西京漬（チリ産原料）", "size": "100g当り", "price": 198, "tax": 213.84, "g": 100, "from": "2026-12-22", "to": "2026-12-22", "note": "朝10時から販売"}
+{"cat": "fish_heat", "stores": ["comodi-hatogaya", "comodi-aoki", "comodi-ryoke"], "item": "甘口白鮭 2切（アメリカ産原料）", "size": "1パック", "price": 300, "tax": 324, "from": "2026-12-21", "to": "2026-12-22", "per": "1切 162円"}
+{"cat": "fish_heat", "stores": ["aeon-kawaguchi", "aeon-maekawa"], "item": "塩銀鮭 甘塩味 切身（チリ産原料）", "size": "1切", "price": 198, "tax": 213.84, "from": "2026-12-21", "to": "2026-12-22", "per": "1切 約214円", "note": "朝10時から販売"}
+{"cat": "egg", "stores": ["top-yanagisaki"], "item": "ミックスたまご 10個入", "size": "1パック", "price": 179, "tax": 193.32, "from": "2026-12-22", "to": "2026-12-22", "note": "税抜2,000円以上の買い物で1家族1点・限定500点。条件に届かないと税込279.72円"}
+{"cat": "egg", "stores": ["summit-aoki", "summit-akai"], "item": "鮮度にこだわったたまごです。白 10個入", "size": "1パック", "price": 298, "tax": 321.84, "from": "2026-12-21", "to": "2026-12-25"}
+{"cat": "processed", "stores": ["jm-hatogaya"], "item": "お肉屋さんのウインナー", "size": "500g", "price": 448, "tax": 484, "g": 500, "from": "2026-12-19", "to": "2026-12-25"}
+{"cat": "processed", "stores": ["jm-hatogaya"], "item": "香薫あらびきポークウインナー 大袋", "size": "500g", "price": 699, "tax": 755, "g": 500, "from": "2026-12-19", "to": "2026-12-25"}
+{"cat": "processed", "stores": ["belx-asahi"], "item": "丸大食品 黒胡椒ソーセージ", "size": "325g", "price": 399, "tax": 430.92, "g": 325, "from": "2026-12-19", "to": "2026-12-25", "unverified": true}
+{"cat": "processed", "stores": ["aeon-kawaguchi", "aeon-maekawa"], "item": "伊藤ハム アルトバイエルン 20g増量", "size": "488g", "price": 698, "tax": 753.84, "g": 488, "from": "2026-12-18", "to": "2026-12-20", "note": "アプリで200円引きクーポンあり"}
+{"cat": "processed", "stores": ["sugi-hatogaya"], "item": "プリマハム 香薫あらびきウインナー 2個束", "size": "180g", "price": 258, "tax": 278, "g": 180, "from": "2026-12-15", "to": "2026-12-31"}
+{"cat": "processed", "stores": ["sugi-skip", "sugi-hatogaya"], "item": "日本ハム シャウエッセン 2個束", "size": "107g×2", "price": 328, "tax": 354, "g": 214, "from": "2026-12-15", "to": "2026-12-21", "note": "1家族2点まで"}
+{"cat": "processed", "stores": ["belc-nakaaoki", "belc-maekawa", "belc-sashima"], "item": "プリマハム 香薫あらびきポーク 大袋", "size": "480g", "price": 799, "tax": 863, "g": 480, "from": "2026-12-19", "to": "2026-12-22"}
+{"cat": "processed", "stores": ["comodi-hatogaya", "comodi-aoki", "comodi-ryoke"], "item": "ビアソーセージ", "size": "100g当り", "price": 100, "tax": 108, "g": 100, "from": "2026-12-21", "to": "2026-12-22"}
+{"cat": "processed", "stores": ["comodi-hatogaya", "comodi-aoki", "comodi-ryoke"], "item": "フードリエ あらびきソーセージステーキ", "size": "300g", "price": 350, "tax": 378, "g": 300, "from": "2026-12-21", "to": "2026-12-22"}
+{"cat": "processed", "stores": ["comodi-hatogaya", "comodi-aoki", "comodi-ryoke"], "item": "プリマハム ザ・マスターズ", "size": "330g", "price": 500, "tax": 540, "g": 330, "from": "2026-12-21", "to": "2026-12-22"}
+{"cat": "processed", "stores": ["jm-hatogaya"], "item": "ロースハム切り落としL", "size": "100g当り", "price": 69, "tax": 75, "g": 100, "from": "2026-12-22", "to": "2026-12-22"}
+{"cat": "rice", "stores": ["comodi-hatogaya", "comodi-aoki", "comodi-ryoke"], "item": "茨城県産コシヒカリ", "size": "5kg", "price": 1890, "tax": 2041, "from": "2026-12-20", "to": "2026-12-20", "note": "先着100名・1家族1点"}
+{"cat": "rice", "stores": ["jm-hatogaya"], "item": "青森県産まっしぐら（令和8年度産）", "size": "5kg", "price": 1999, "tax": 2159, "from": "2026-12-19", "to": "2026-12-25"}
+{"cat": "rice", "stores": ["yaoko-asahi", "yaoko-skip", "yaoko-honcho"], "item": "新潟県産こしひかり（無洗米も同じ値段）", "size": "5kg", "price": 2380, "tax": 2570.4, "from": "2026-12-20", "to": "2026-12-20", "note": "1人2袋まで"}
+{"cat": "rice", "stores": ["matsukiyo-asahi", "matsukiyo-shiba"], "item": "千葉県産こしひかり", "size": "5kg", "price": 2380, "tax": 2570, "from": "2026-12-18", "to": "2026-12-23"}
+{"cat": "rice", "stores": ["top-yanagisaki"], "item": "秋田県産あきたこまち", "size": "5kg", "price": 2199, "tax": 2374.92, "from": "2026-12-22", "to": "2026-12-22", "note": "数量限定・1家族1点"}
+{"cat": "other", "stores": ["top-yanagisaki"], "item": "コカ・コーラ 350ml×24本", "size": "1箱", "price": 999, "tax": 1078.92, "from": "2026-12-20", "to": "2026-12-20", "kind": "飲料", "note": "限定200箱・1家族1箱"}
+{"cat": "other", "stores": ["top-yanagisaki"], "item": "ヤクルトY1000 6本", "size": "1パック", "price": 699, "tax": 754.92, "from": "2026-12-20", "to": "2026-12-20", "kind": "飲料", "note": "限定50点・1家族1点"}
+{"cat": "other", "stores": ["jm-hatogaya"], "item": "キリン 生茶 525ml（ほうじ煎茶・熟成生茶も）", "size": "1本", "price": 59, "tax": 64, "from": "2026-12-20", "to": "2026-12-20", "kind": "飲料", "note": "1人24本まで"}
+{"cat": "other", "stores": ["yaoko-asahi", "yaoko-skip", "yaoko-honcho"], "item": "綾鷹 650ml×24本", "size": "24本", "price": 1580, "tax": 1706.4, "from": "2026-12-19", "to": "2026-12-20", "kind": "飲料"}
+{"cat": "other", "stores": ["comodi-hatogaya", "comodi-aoki", "comodi-ryoke"], "item": "サントリー天然水 2L×6本", "size": "1ケース", "price": 498, "tax": 537, "from": "2026-12-19", "to": "2026-12-20", "kind": "飲料", "note": "1家族各日1ケース"}
+{"cat": "other", "stores": ["aeon-kawaguchi", "aeon-maekawa"], "item": "キリン 生茶 525ml×24本", "size": "1ケース", "price": 1615, "tax": 1744.2, "from": "2026-12-21", "to": "2026-12-22", "kind": "飲料"}
+{"cat": "other", "stores": ["comodi-hatogaya", "comodi-aoki", "comodi-ryoke"], "item": "かどや 純正ごま油 200g", "size": "1本", "price": 278, "tax": 300, "from": "2026-12-20", "to": "2026-12-20", "kind": "調味料", "note": "1家族1点"}
+{"cat": "other", "stores": ["yaoko-asahi", "yaoko-skip", "yaoko-honcho"], "item": "ヤマサ 昆布つゆ 1L", "size": "1本", "price": 198, "tax": 213.84, "from": "2026-12-20", "to": "2026-12-20", "kind": "調味料", "note": "1人1点"}
+{"cat": "other", "stores": ["jm-hatogaya"], "item": "ピュアセレクト マヨネーズ 400g", "size": "1本", "price": 199, "tax": 215, "from": "2026-12-21", "to": "2026-12-21", "kind": "調味料", "note": "1人1点"}
+{"cat": "other", "stores": ["top-yanagisaki"], "item": "デルモンテ トマトケチャップ 460g", "size": "1本", "price": 111, "tax": 119.88, "from": "2026-12-21", "to": "2026-12-21", "kind": "調味料", "note": "限定800点・1家族1点"}
+{"cat": "other", "stores": ["yaoko-asahi", "yaoko-honcho"], "item": "かどや 純正ごま油 400g", "size": "1本", "price": 498, "tax": 537.84, "from": "2026-12-21", "to": "2026-12-21", "kind": "調味料", "note": "1人1点"}
+{"cat": "other", "stores": ["belc-nakaaoki", "belc-maekawa", "belc-sashima"], "item": "キユーピー ドレッシング 380ml（深煎りごま ほか）", "size": "1本", "price": 259, "tax": 280, "from": "2026-12-22", "to": "2026-12-22", "kind": "調味料", "note": "1人各1点"}
+{"cat": "other", "stores": ["jm-hatogaya"], "item": "大根／長ねぎ2本／えのき200g", "size": "各1点", "price": 99, "tax": 107, "from": "2026-12-20", "to": "2026-12-20", "kind": "野菜"}
+{"cat": "other", "stores": ["belc-nakaaoki", "belc-maekawa", "belc-sashima"], "item": "長ねぎ 2束", "size": "2束", "price": 250, "tax": 270, "from": "2026-12-20", "to": "2026-12-20", "kind": "野菜"}
+{"cat": "other", "stores": ["comodi-hatogaya", "comodi-aoki", "comodi-ryoke"], "item": "じゃがいも・玉ねぎ バラ（北海道産）", "size": "1個", "price": 29, "tax": 31, "from": "2026-12-21", "to": "2026-12-22", "kind": "野菜"}
+{"cat": "other", "stores": ["jm-hatogaya"], "item": "ほうれん草／サニーレタス／グリーンリーフ", "size": "各1点", "price": 99, "tax": 107, "from": "2026-12-21", "to": "2026-12-21", "kind": "野菜"}
+{"cat": "other", "stores": ["top-yanagisaki"], "item": "にんじん 3本", "size": "1袋", "price": 99, "tax": 106.92, "from": "2026-12-21", "to": "2026-12-21", "kind": "野菜"}
+{"cat": "other", "stores": ["jm-hatogaya"], "item": "大根／長ねぎ2本／小松菜／白菜1/4", "size": "各1点", "price": 99, "tax": 107, "from": "2026-12-22", "to": "2026-12-22", "kind": "野菜"}
+{"cat": "other", "stores": ["belc-nakaaoki", "belc-maekawa", "belc-sashima"], "item": "かぼちゃ（北海道産など）", "size": "100g当り", "price": 49, "tax": 53, "from": "2026-12-19", "to": "2026-12-22", "kind": "野菜", "note": "22日は冬至"}
+{"cat": "other", "stores": ["top-yanagisaki"], "item": "ネスカフェ ゴールドブレンド詰替 50g", "size": "1袋", "price": 359, "tax": 387.72, "from": "2026-12-20", "to": "2026-12-20", "kind": "日配・その他", "note": "1家族2点まで"}
+{"cat": "other", "stores": ["jm-hatogaya"], "item": "スライスチーズ 5枚（クラフト家計応援）", "size": "1袋", "price": 99, "tax": 107, "from": "2026-12-20", "to": "2026-12-20", "kind": "日配・その他", "note": "1人2点まで"}
+{"cat": "other", "stores": ["yaoko-asahi", "yaoko-honcho"], "item": "雪印コーヒー 1,000ml", "size": "1本", "price": 99, "tax": 106.92, "from": "2026-12-21", "to": "2026-12-21", "kind": "日配・その他"}
+{"cat": "other", "stores": ["top-yanagisaki"], "item": "昭和 ホットケーキミックス 300g", "size": "1袋", "price": 69, "tax": 74.52, "from": "2026-12-22", "to": "2026-12-22", "kind": "日配・その他", "note": "1家族1点"}
+{"cat": "other", "stores": ["jm-hatogaya"], "item": "ポンテベッキオ スパゲティ 1.7mm 500g", "size": "1袋", "price": 69, "tax": 75, "from": "2026-12-22", "to": "2026-12-22", "kind": "日配・その他", "note": "1人2点まで"}

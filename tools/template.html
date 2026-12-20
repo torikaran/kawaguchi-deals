@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>川口市 特売ダッシュボード</title>
+<meta name="description" content="埼玉県川口市のスーパー・ドラッグストアの特売を、今日・明日・明後日で比べるページ">
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--border:#e2e8f0;--text:#0f172a;--muted:#5b6b81;--accent:#0f766e;--accent-bg:#e6f4f1;--hot:#c81e1e;--hot-bg:#fee2e2;--event:#1d4ed8;--event-bg:#dbeafe;--warn:#8a4b00;--warn-bg:#fff3d6}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding-bottom:40px;-webkit-text-size-adjust:100%}
+header{background:var(--card);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:20}
+.wrap{max-width:960px;margin:0 auto;padding:0 16px}
+.head-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;padding:12px 0 10px}
+h1{font-size:1.15rem;margin:0}
+.updated{font-size:.78rem;color:var(--muted)}
+.tabs{display:flex;gap:8px;padding-bottom:10px}
+.tab{flex:1;border:1.5px solid var(--border);background:#fff;color:var(--text);border-radius:10px;padding:8px;font:inherit;font-size:.92rem;font-weight:700;cursor:pointer;text-align:center}
+.tab small{display:block;font-size:.74rem;font-weight:500;color:var(--muted)}
+.tab[aria-selected=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.tab[aria-selected=true] small{color:#fff}
+.tab:focus-visible{outline:3px solid var(--event);outline-offset:2px}
+main{padding-top:16px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+.card h2{font-size:1.02rem;margin:0 0 10px}
+.card h3{font-size:.92rem;margin:20px 0 6px}
+.card h3 .rule{font-weight:500;color:var(--muted);font-size:.76rem;margin-left:6px}
+ul{margin:0;padding-left:18px}
+li{margin-bottom:7px;font-size:.92rem;overflow-wrap:anywhere}
+.one-stop{margin-top:10px;padding:10px 12px;background:var(--accent-bg);border-radius:10px;font-size:.9rem;font-weight:600;color:var(--accent)}
+.warn{padding:10px 14px;background:var(--warn-bg);color:var(--warn);border-radius:10px;font-size:.88rem}
+.badge{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.74rem;font-weight:700;white-space:nowrap}
+.hot{background:var(--hot-bg);color:var(--hot)}
+.day{background:var(--event-bg);color:var(--event)}
+.unv{background:var(--warn-bg);color:var(--warn)}
+.c-unit .same{white-space:nowrap}
+.muted{color:var(--muted);font-size:.82rem}
+.price{font-weight:700;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;vertical-align:top;padding:9px 8px;border-bottom:1px solid var(--border)}
+th{color:var(--muted);font-weight:600;background:#f8fafc;white-space:nowrap}
+tr:last-child td{border-bottom:none}
+.rank{font-weight:800;color:var(--accent);white-space:nowrap}
+td small{display:block;color:var(--muted);font-size:.78rem}
+.empty{color:var(--muted);font-size:.88rem;margin:4px 0}
+footer{font-size:.78rem;color:var(--muted);padding-top:18px}
+@media(min-width:701px){table{table-layout:fixed}.c-rank{width:6%}.c-store{width:22%}.c-item{width:25%}.c-size{width:9%}.c-price{width:11%}.c-unit{width:12%}.c-note{width:15%}}
+@media(max-width:700px){
+ .card{padding:14px}
+ thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ table,tbody{display:block}
+ tr{display:grid;grid-template-columns:2.6em 1fr auto;column-gap:8px;row-gap:2px;padding:10px 0;border-bottom:1px solid var(--border)}
+ tr:last-child{border-bottom:none}
+ td{border:none;padding:0}
+ .c-rank{grid-area:1/1}.c-store{grid-area:2/2/3/4;color:var(--muted)}.c-item{grid-area:1/2;font-weight:600}
+ .same{display:none}
+ .c-price{grid-area:1/3;text-align:right}.c-size{grid-area:3/2}.c-unit{grid-area:3/3;text-align:right}.c-note{grid-area:4/2/5/4}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="head-top"><h1>川口市 特売ダッシュボード</h1><span class="updated" id="updated"></span></div>
+<div class="tabs" id="tabs" role="tablist" aria-label="日にち"></div>
+</div></header>
+<div class="wrap"><main id="content" role="tabpanel"></main>
+<footer>値段は税込が先、（）の中が税抜です。チラシの掲載をもとにしています。売り切れ・店ごとの違い・掲載後の変更があるため、買う前に店頭で確かめてください。<br>🔥激アツ・🔥🔥超特大は、品目ごとに決めた税抜の基準以下の値段に付けています。</footer></div>
+<noscript><p class="wrap">このページの表示には JavaScript が必要です。</p></noscript>
+<script>
+const DATA=/*DATA*/null;
+// ---- 日付（いつ開いても日本時間の今日から） ----
+const qs=new URLSearchParams(location.search).get('now');           // 確認用：?now=2026-12-21T08:00
+const now=qs?new Date(qs+':00+09:00'):new Date();
+const jst=new Date(now.getTime()+9*3600e3).toISOString();           // UTCの書式で日本時間を表す
+const TODAY=jst.slice(0,10),HM=jst.slice(11,16);
+const add=(d,n)=>new Date(Date.parse(d+'T00:00Z')+n*864e5).toISOString().slice(0,10);
+const dow=d=>new Date(d+'T00:00Z').getUTCDay();
+const md=d=>+d.slice(5,7)+'/'+ +d.slice(8);
+const mdw=d=>md(d)+'（'+'日月火水木金土'[dow(d)]+'）';
+const DAYS=[TODAY,add(TODAY,1),add(TODAY,2)],LABEL=['今日','明日','明後日'];
+// ---- 部品 ----
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const yen=n=>n.toLocaleString('ja-JP',{maximumFractionDigits:2})+'円';
+const STORE=Object.fromEntries(DATA.stores.map(s=>[s.id,s]));
+const split=n=>{const i=n.indexOf(' ');return i<0?[n,'']:[n.slice(0,i),n.slice(i+1)]};
+const chainAll={};DATA.stores.forEach(s=>{const c=split(s.name)[0];(chainAll[c]??=[]).push(s.id)});
+function stores(ids){
+  const g={};ids.forEach(i=>{const[c,b]=split(STORE[i].name);(g[c]??=[]).push(b)});
+  return Object.entries(g).map(([c,b])=>b.length===1?(b[0]?c+' '+b[0]:c):b.length===chainAll[c].length?`${c} ${b.length}店共通`:`${c} ${b.join('・')}`).join('／');
+}
+const HOT=['','<span class="badge hot">🔥激アツ</span>','<span class="badge hot">🔥🔥超特大</span>'];
+const FIRE=['','🔥','🔥🔥'];
+const unit=d=>d.unit??(DATA.cats[d.cat].per==='pack'?d.price:null);
+const on=(d,day)=>d.from<=day&&day<=d.to;
+const ended=(d,day)=>day===TODAY&&d.until&&HM>=d.until;
+const GROUPS=[
+ {t:'① 豚肉',c:['pork_dom','pork_imp'],n:'ジャパンミート鳩ヶ谷店は対象外'},
+ {t:'② 鶏肉（国産むね）',c:['chicken_breast']},{t:'② 鶏肉（国産もも）',c:['chicken_thigh']},{t:'② 鶏肉（外国産・冷凍含む）',c:['chicken_imp']},
+ {t:'③ 魚（生魚・刺身用）',c:['fish_raw']},{t:'③ 魚（焼き魚・切身・加熱用）',c:['fish_heat']},
+ {t:'④ 卵（10個）',c:['egg']},{t:'⑤ 加工肉（ウインナー・ハム等）',c:['processed']},{t:'米（5kg）',c:['rice'],hide:1}];
+function ranked(g,day){
+  const a=DATA.deals.filter(d=>g.c.includes(d.cat)&&on(d,day)&&!ended(d,day));
+  return{main:a.filter(d=>unit(d)!=null).sort((x,y)=>unit(x)-unit(y)||y.level-x.level||x.tax-y.tax),by:a.filter(d=>unit(d)==null).sort((x,y)=>x.tax-y.tax)};
+}
+const best=(g,day)=>ranked(g,day).main.find(d=>!d.unverified);
+const short=g=>DATA.cats[g.c[0]].short;
+const amount=d=>d.size.replace('・100g当り','').replace('100g当り','100g');
+const plain=d=>d.item.replace(/（[^）]*）/g,'').trim();
+const price=d=>`税込${yen(d.tax)}`;
+const per100=d=>/100g当り/.test(d.size)?`100g ${price(d)}`:d.unit!=null?`${d.size} ${price(d)}・100g約${yen(Math.round(d.unitTax))}`:`${d.size} ${price(d)}`;
+const term=(d)=>d.from===d.to?md(d.to)+'限り':md(d.from)+'〜'+md(d.to);
+// ---- 各章 ----
+function summary(day){
+  const by=new Map();
+  GROUPS.forEach(g=>{const d=best(g,day);if(!d)return;const k=d.stores.join();if(!by.has(k))by.set(k,[]);by.get(k).push([g,d])});
+  const s=[...by.values()].map(v=>({v,p:v.reduce((n,[,d])=>n+(d.level?2+d.level:1),0)})).sort((a,b)=>b.p-a.p).slice(0,5);
+  if(!s.length)return'<p class="empty">この日の特売は、まだ確認できたチラシがありません。</p>';
+  return'<ul>'+s.map(({v})=>`<li>${v.map(([g])=>short(g)).join('・')}なら <strong>${esc(stores(v[0][1].stores))}</strong>（${v.map(([,d])=>esc(plain(d))+' '+per100(d)+FIRE[d.level]+(d.note&&/先着|以上の買い物/.test(d.note)?'※条件あり':'')).join(' ／ ')}）</li>`).join('')+'</ul>'+oneStop(day);
+}
+function oneStop(day){
+  const sc={};
+  const put=(d,p,n)=>d.stores.forEach(i=>{const x=sc[i]??={p:0,n:new Set()};x.p+=p;n&&x.n.add(n)});
+  GROUPS.forEach(g=>{const seen=new Set();ranked(g,day).main.slice(0,5).forEach((d,i)=>{if(d.unverified)return;
+    const fresh=d.stores.filter(s=>!seen.has(s));fresh.forEach(s=>seen.add(s));put({stores:fresh},2+(i?0:1)+d.level,short(g))})});
+  DATA.deals.filter(d=>d.cat==='other'&&on(d,day)).forEach(d=>put(d,.5));
+  const all=Object.entries(sc).sort((a,b)=>b[1].p-a[1].p);
+  // 肉がそろう店（豚と鶏の両方が順位に入る店）を優先する
+  const meat=all.filter(([,x])=>x.n.has('豚肉')&&[...x.n].some(n=>/鶏/.test(n))),top=meat.length?meat:all;if(!top.length||top[0][1].n.size<2)return'';
+  const[,w]=top[0],ids=top.filter(([,x])=>x.p===w.p&&[...x.n].join()===[...w.n].join()).map(x=>x[0]);
+  return`<div class="one-stop">1店舗で完結させるならここ：${esc(stores(ids))}（${[...w.n].join('・')}が順位に入っている${ids[0]==='jm-hatogaya'?'。豚肉は比較の対象外':''}）</div>`;
+}
+function events(day){
+  const e=DATA.events.filter(e=>(!e.from||on(e,day))&&(!e.weekly||e.weekly.includes(dow(day)))&&(!e.monthly||e.monthly.includes(+day.slice(8))));
+  const by={};e.forEach(x=>(by[stores(x.stores)]??=[]).push(x));
+  return e.length?'<ul>'+Object.entries(by).map(([n,v])=>`<li><strong>${esc(n)}</strong>：${v.map(e=>`${esc(e.text)}${e.from&&e.to!==day?` <span class="muted">${md(e.to)}まで</span>`:''}${ended(e,day)?' <span class="badge unv">本日は終了</span>':''}${e.unverified?' <span class="badge unv">毎回の企画・今回のチラシでは未確認</span>':''}`).join(' ／ ')}</li>`).join('')+'</ul>':'<p class="empty">この日に当たる催しは見つかっていません。</p>';
+}
+function ahead(i){
+  const day=DAYS[i],out=[];
+  GROUPS.forEach(g=>{const a=best(g,day);let b,bd;
+    [add(day,1),add(day,2)].forEach(x=>{const d=best(g,x);if(d&&(!b||unit(d)<unit(b))){b=d;bd=x}});
+    if(!b||(a&&unit(b)>=unit(a)))return;
+    out.push([b.level,`<li><span class="badge day">${mdw(bd)}</span> ${/^fish/.test(g.c[0])?short(g)+'の安い品が出る':short(g)+'は待ち推奨'}：<strong>${esc(stores(b.stores))}</strong> ${esc(plain(b))} ${per100(b)}${FIRE[b.level]}${a?` <span class="muted">この日の最安は${esc(stores(a.stores))}の${g.c[0]==='egg'||g.c[0]==='rice'?'':'100g '}税込${yen(a.unitTax??a.tax)}</span>`:` <span class="muted">${LABEL[i]}の特売は未掲載</span>`}${b.note?` <span class="muted">${esc(b.note)}</span>`:''}</li>`])});
+  out.sort((a,b)=>b[0]-a[0]);
+  return out.length?'<ul>'+out.map(x=>x[1]).join('')+'</ul>':`<p class="empty">${LABEL[i]}より安くなる予告は、確認できたチラシにはありません。</p>`;
+}
+function highlights(day){
+  const a=DATA.deals.filter(d=>['rice','other'].includes(d.cat)&&on(d,day)&&!ended(d,day));
+  const k={};a.forEach(d=>(k[d.kind||'米']??=[]).push(d));
+  const o=['米','飲料','調味料','野菜','日配・その他'].filter(x=>k[x]);
+  return o.length?o.map(x=>`<h3>${x==='飲料'?'飲料・箱買い':x}</h3><ul>${k[x].sort((p,q)=>x==='米'?p.price-q.price:0).map(d=>`<li><strong>${esc(stores(d.stores))}</strong>：${esc(d.item)}${d.item.includes(d.size)||/^(1|各1)/.test(d.size)?'':' '+esc(d.size)} <span class="price">${price(d)}</span>（税抜${yen(d.price)}） ${HOT[d.level]} <span class="muted">${term(d)}${d.note?'・'+esc(d.note):''}</span></li>`).join('')}</ul>`).join(''):'<p class="empty">この日の目玉は、まだ確認できたチラシがありません。</p>';
+}
+function table(g,day){
+  const{main,by}=ranked(g,day);
+  const c=g.c.map(x=>DATA.cats[x]),rule=c[0].hot?c.map(x=>`${c.length>1?x.name.slice(3,-1)+' ':''}🔥${x.hot.toLocaleString()}円以下・🔥🔥${x.super.toLocaleString()}円以下`).join('／')+(c[0].per==='100g'?'（100g税抜）':'（税抜）'):'';
+  let last=null,rk=0;
+  const row=(d,n)=>`<tr><td class="c-rank rank">${n}</td><td class="c-store">${esc(stores(d.stores))}</td><td class="c-item">${esc(d.item)}</td><td class="c-size">${esc(amount(d))}</td><td class="c-price"><span class="price">${yen(d.tax)}</span><small>税抜${yen(d.price)}</small></td><td class="c-unit">${d.unit!=null?d.g===100?`<span class="same">100g ${yen(d.tax)}</span>`:`100g 約${yen(d.unitTax)}<small>税抜 約${yen(d.unit)}</small>`:esc(d.per??'')}</td><td class="c-note">${HOT[d.level]} ${d.unverified?'<span class="badge unv">前回の記録・今回は未確認</span> ':''}${term(d)}${d.note?`<small>${esc(d.note)}</small>`:''}</td></tr>`;
+  const rows=main.slice(0,5).map((d,i)=>{if(unit(d)!==last){rk=i+1;last=unit(d)}return row(d,rk+'位')}).concat(by.slice(0,3).map(d=>row(d,'—')));
+  const fin=DATA.deals.filter(d=>g.c.includes(d.cat)&&on(d,day)&&ended(d,day));
+  return`<h3>${g.t}<span class="rule">${[g.n,rule].filter(Boolean).join('　')}</span></h3>`+(rows.length?`<table><thead><tr><th class="c-rank">順位</th><th class="c-store">店舗</th><th class="c-item">商品・部位・産地</th><th class="c-size">容量</th><th class="c-price">価格 税込</th><th class="c-unit">単価 税込</th><th class="c-note">期間・備考</th></tr></thead><tbody>${rows.join('')}</tbody></table>`:'<p class="empty">この日の確認できたチラシに、特売の掲載はありません。</p>')+(by.length&&main.length?'<p class="muted">「—」は重さの記載がなく、100g当りで比べられない品です。</p>':'')+fin.map(d=>`<p class="muted">本日は終了：${esc(stores(d.stores))} ${esc(d.item)} 100g 税込${yen(d.tax)}（${esc(d.note)}）</p>`).join('');
+}
+function unknown(day){
+  const days=(a,b)=>(Date.parse(b)-Date.parse(a))/864e5,m=new Map();
+  DATA.coverage.forEach(s=>{let r=s.error;
+    if(!r){const sp=s.spans.filter(([a,b])=>a&&b&&days(a,b)<=10);if(!sp.length||sp.some(([a,b])=>a<=day&&day<=b))return;
+      r=`${md(day)}のチラシがまだ掲載されていない。確認できたのは${md(sp.map(x=>x[1]).sort().pop())}まで`}
+    if(!m.has(r))m.set(r,[]);m.get(r).push(s.id)});
+  return m.size?'<ul>'+[...m].map(([r,i])=>`<li><strong>${esc(stores(i))}</strong>：確認不可（${esc(r)}）</li>`).join('')+'</ul>':'<p class="empty">対象の店はすべて確認できています。</p>';
+}
+// ---- 表示 ----
+const tabs=document.getElementById('tabs'),main=document.getElementById('content');
+document.getElementById('updated').textContent='チラシの確認：'+DATA.checked;
+const old=Math.round((Date.parse(TODAY)-Date.parse(DATA.checked.slice(0,10)))/864e5);
+function render(i){
+  const day=DAYS[i];
+  main.innerHTML=(old>=1?`<div class="warn">チラシを最後に確かめたのは${old}日前（${mdw(DATA.checked.slice(0,10))}）です。そのあとに出た特売は入っていません。</div>`:'')+
+  [[`${LABEL[i]} ${mdw(day)}の結論`,summary(day)],['曜日セール・割引・ドラッグストアの特典',events(day)],[`${i===2?'この先':i===1?'明後日から':'明日・明後日'}の予告（待ち推奨）`,ahead(i)],['目玉ピックアップ',highlights(day)],
+   ['カテゴリ別 値段ランキング TOP5',GROUPS.filter(g=>!g.hide).map(g=>table(g,day)).join('')],['確認できなかった店舗・チェーン',unknown(day)]].map(([h,b])=>`<section class="card"><h2>${h}</h2>${b}</section>`).join('');
+  [...tabs.children].forEach((t,j)=>{t.setAttribute('aria-selected',j===i);t.tabIndex=j===i?0:-1});
+}
+DAYS.forEach((d,i)=>{const b=document.createElement('button');b.className='tab';b.type='button';b.setAttribute('role','tab');b.innerHTML=`${LABEL[i]}<small>${mdw(d)}</small>`;b.onclick=()=>{render(i);scrollTo(0,0)};tabs.append(b)});
+tabs.onkeydown=e=>{const n={ArrowRight:1,ArrowLeft:-1}[e.key];if(!n)return;const c=[...tabs.children],j=(c.indexOf(document.activeElement)+n+3)%3;c[j].focus();c[j].click()};
+render(0);
+// 日付が変わったら読み直す（開きっぱなし対策）
+if(!qs)document.addEventListener('visibilitychange',()=>{if(!document.hidden&&new Date(Date.now()+9*3600e3).toISOString().slice(0,10)!==TODAY)location.reload()});
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{"cats":{
+"pork_dom":{"name":"豚肉（国産）","short":"豚肉","per":"100g","hot":119,"super":99},
+"pork_imp":{"name":"豚肉（外国産）","short":"豚肉","per":"100g","hot":99,"super":85},
+"chicken_breast":{"name":"鶏肉（国産むね）","short":"鶏むね","per":"100g","hot":79,"super":69},
+"chicken_thigh":{"name":"鶏肉（国産もも）","short":"鶏もも","per":"100g","hot":105,"super":95},
+"chicken_imp":{"name":"鶏肉（外国産・冷凍含む）","short":"外国産の鶏肉","per":"100g","hot":75,"super":65},
+"fish_raw":{"name":"魚（生魚・刺身用）","short":"刺身","per":"100g"},
+"fish_heat":{"name":"魚（焼き魚・切身・加熱用）","short":"焼き魚・切身","per":"100g"},
+"egg":{"name":"卵（10個）","short":"卵","per":"pack","hot":199,"super":179},
+"processed":{"name":"加工肉（ウインナー・ハム等）","short":"加工肉","per":"100g","hot":105,"super":90},
+"rice":{"name":"米（5kg）","short":"米","per":"pack","hot":2000,"super":1800},
+"other":{"name":"その他の目玉","short":"その他","per":"pack"}
+}}
