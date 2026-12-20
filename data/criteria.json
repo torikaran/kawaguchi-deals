@@ -1,4 +1,5 @@
-{"cats":{
+{"usual":{"weeks":4,"hot":0.9,"super":0.8,"window":26},
+"cats":{
 "pork_dom":{"name":"豚肉（国産）","short":"豚肉","per":"100g","hot":119,"super":99},
 "pork_imp":{"name":"豚肉（外国産）","short":"豚肉","per":"100g","hot":99,"super":85},
 "chicken_breast":{"name":"鶏肉（国産むね）","short":"鶏むね","per":"100g","hot":79,"super":69},

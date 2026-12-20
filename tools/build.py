@@ -46,9 +46,53 @@ for n,e in lines('data/events.jsonl'):
     if 'jm-hatogaya' in e['stores'] and '豚' in e['text']: ng.append(f'events {n}行目 ジャパンミート鳩ヶ谷店の豚肉は載せない')
     events.append(e)
 if ng: sys.exit('NG\n'+'\n'.join(ng))
+# ---- いつもの特売価格（週ごとの一番安い値段の平均）。品の並びと振り分けは data/items.json ----
+ITEMS=json.loads((R/'data/items.json').read_text()); U=CFG['usual']
+WK=datetime.timedelta(7); monday=lambda s:D(s)-datetime.timedelta(D(s).weekday())
+chain=lambda s:'イオン' if s.startswith('aeon') else SID[s].split(' ')[0]
+def place(d):
+    """d を入れる行と、比べる値段 v・その量 per・比べ方 b（0＝100g当りなど、1＝1切当り、2＝パックの値段）を決める"""
+    k=d['kind'] if d['cat']=='other' else d['cat']; rows=[]
+    for i,s in enumerate(ITEMS):
+        for j,r in enumerate(s['rows']):
+            if k not in r['cats'] or not re.search(r['re'],d['item']) or (r['not'] and re.search(r['not'],d['item'])): continue
+            if rows and re.match(r'ほか|.*（ほか',r['t']): continue
+            rows.append([i,j])
+            if not re.search('[／・]' if s['price'] else '／',d['item']): break
+        if rows: break
+    if not rows: return
+    pack=re.sub('当り$','',d['size'])
+    if ITEMS[rows[0][0]]['price']: b,v,per=0,d['tax'],pack
+    elif 'unitTax' in d: b,v,per=0,d['unitTax'],'100gあたり'
+    elif d['cat'] in('egg','rice'): b,v,per=0,d['tax'],'5kg' if d['cat']=='rice' else (re.findall(r'\d+個',d['item']) or ['10個'])[0]
+    elif 'pcTax' in d: b,v,per=1,d['pcTax'],'1'+d['pcs']
+    else: b,v,per=2,d['tax'],d['size']
+    d.update(rows=rows,b=b,v=v,per=per)
+for d in deals: place(d)
+def key(d,r):   # 同じ物どうしだけ比べる：豚は国産と外国産を分け、量の単位も分ける
+    return '|'.join([f'{r[0]}.{r[1]}',d['cat'] if d['cat'].startswith('pork') else '',re.sub(r'^1(個|コ)$','1個',d['per'])])
+hist=collections.defaultdict(dict); shop=collections.defaultdict(dict)   # 品 → 週 → 一番安い値段。shop は店（チェーン）ごと
+for d in deals:
+    if d.get('unverified'): continue
+    for r in d.get('rows',[]):
+        w=monday(d['from'])
+        while w<=D(d['to']):
+            for h,k in [(hist,key(d,r))]+[(shop,(key(d,r),c)) for c in {chain(s) for s in d['stores']}]: h[k][w]=min(h[k].get(w,9e9),d['v'])
+            w+=WK
+def usual(h,w0):   # その特売が始まる週より前の記録だけで平均する（自分自身は入れない）
+    v=[x for w,x in h.items() if w0-WK*U['window']<=w<w0]
+    return [len(v),round(sum(v)/len(v),1),min(v)] if v else [0,0,0]
+for d in deals:
+    if not d.get('rows') or D(d['to'])<D(json.loads((R/'data/coverage.json').read_text())['checked'][:10])-datetime.timedelta(1): continue
+    w0=monday(d['from']); d['u']=[]
+    for r in d['rows']:
+        n,avg,low=usual(hist[key(d,r)],w0); sn,sa,_=max(usual(shop[key(d,r),c],w0) for c in {chain(s) for s in d['stores']})
+        ok=n>=U['weeks']; lv=0 if not ok else 2 if d['v']<=avg*U['super'] else 1 if d['v']<=avg*U['hot'] else 0
+        d['u'].append(dict(n=n,avg=avg if ok else None,rec=int(ok and d['v']<low-.05),lv=lv,sn=sn,sa=sa if sn>=U['weeks'] else None,k=key(d,r)))
 cov=json.loads((R/'data/coverage.json').read_text()); last=D(cov['checked'][:10])
 KEEP=str(last-datetime.timedelta(1))   # ページに入れるのは終わっていない物だけ（過去分は data/ に残る）
-data=dict(checked=cov['checked'],cats=CATS,stores=stores and [dict(id=s['id'],name=s['name'],group=s['group']) for s in stores],coverage=cov['stores'],
+used={u['k'] for d in deals if d['to']>=KEEP for u in d.get('u',[])}
+data=dict(checked=cov['checked'],cats=CATS,items=ITEMS,usual=U,hist={k:[[str(w),x] for w,x in sorted(hist[k].items())][-9:] for k in sorted(used)},stores=stores and [dict(id=s['id'],name=s['name'],group=s['group']) for s in stores],coverage=cov['stores'],
   deals=[d for d in deals if d['to']>=KEEP],events=[e for e in events if e.get('to','9999')>=KEEP])
 js=json.dumps(data,ensure_ascii=False,separators=(',',':')).replace('</','<\\/')
 html=(R/'tools/template.html').read_text(); assert html.count('/*DATA*/null')==1
@@ -61,4 +105,6 @@ for c,v in CATS.items():
     out+=[f"| {d['from']}〜{d['to'][5:]} | {'・'.join(SID[s] for s in d['stores'])} | {d['item']}{'（前回の記録・未確認）' if d.get('unverified') else ''} | {d['size']} | {d['price']:,} | {d['tax']:,} | {d.get('unit','')} | {LV[d['level']]} |" for d in rows]
 (R/'data/価格履歴.md').write_text('\n'.join(out)+'\n')
 c=collections.Counter(d['level'] for d in deals)
+LVU=sum(1 for d in deals for u in d.get('u',[]) if u['avg'])
+print(f"OK いつもの値段と比べられる特売 {LVU}件（{U['weeks']}週分たまった品から）")
 print(f"OK 特売{len(deals)}件（ページに{len(data['deals'])}件）・催し{len(events)}件　🔥{c[1]} 🔥🔥{c[2]}　index.html {len(html)+len(js):,}字")

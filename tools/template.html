@@ -51,6 +51,8 @@ h2.sec{font-size:.86rem;color:var(--muted);margin:0 0 6px;padding:0 4px;font-wei
 .st{font-size:.86rem;font-weight:600;color:var(--accent);line-height:1.4;overflow-wrap:anywhere}
 .ds{font-size:.76rem;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
 .next{font-size:.78rem;color:var(--event);font-weight:600;line-height:1.45;margin-top:2px}
+.us{font-size:.78rem;color:var(--muted);line-height:1.5}.us.low{color:var(--hot);font-weight:700}
+.rec{border-top:1px solid var(--border);padding-top:8px;font-size:.78rem;line-height:1.6}
 .pr{text-align:right;white-space:nowrap}
 .pr b{font-size:1.65rem;line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
 .pr i{font-style:normal;font-size:.85rem;font-weight:700}
@@ -77,7 +79,7 @@ footer{font-size:.78rem;color:var(--muted);padding-top:18px}
 <div class="tabs" id="tabs" role="tablist" aria-label="日にち"></div>
 </div></header>
 <div class="wrap"><main id="content" role="tabpanel"></main>
-<footer>大きい数字は税込です。品名を押すと、ほかの店の値段・期間・税抜も出ます。「100g」などは、その量に直した値段です。チラシの掲載をもとにしています。売り切れ・店ごとの違い・掲載後の変更があるため、買う前に店頭で確かめてください。<br>🔥激アツ・🔥🔥超特大は、品目ごとに決めた税抜の基準以下の値段に付けています。</footer></div>
+<footer>大きい数字は税込です。品名を押すと、ほかの店の値段・期間・税抜も出ます。「100g」などは、その量に直した値段です。チラシの掲載をもとにしています。売り切れ・店ごとの違い・掲載後の変更があるため、買う前に店頭で確かめてください。<br>🔥激アツ・🔥🔥超特大は、品目ごとに決めた税抜の基準以下か、いつもの特売価格より1割以上（🔥）・2割以上（🔥🔥）安い値段に付けています。「いつもの特売」は、このページが貯めたチラシの、週ごとの最安の平均です。ふだんの棚の値段ではありません。</footer></div>
 <noscript><p class="wrap">このページの表示には JavaScript が必要です。</p></noscript>
 <script>
 const DATA=/*DATA*/null;
@@ -119,51 +121,33 @@ const short=g=>DATA.cats[g.c[0]].short;
 const price=d=>`税込${yen(d.tax)}`;
 const term=(d)=>d.from===d.to?md(d.to)+'限り':md(d.from)+'〜'+md(d.to);
 // ---- 品ごとの最安 ----
-// [見出し, 分類, 品名に入る言葉, 除く言葉, いつも出すか]。上から順に当てはめ、1つの品は最初に合った所に入る（「／」で並ぶ品は全部に入る）
-const pork=['pork_dom','pork_imp'],fish=['fish_raw','fish_heat'],sea=[...fish,'魚介'],veg=['野菜'];
-const bone=/骨付|骨つき|手羽/;
-const SECS=[
- {t:'肉',n:'豚肉は、ジャパンミート鳩ヶ谷店を入れていません。',rows:[
-  ['鶏むね',['chicken_breast'],/./,bone,1],['鶏もも（国産）',['chicken_thigh'],/./,bone,1],['鶏もも（外国産）',['chicken_imp'],/もも|モモ/,bone],
-  ['豚こま・切り落とし',pork,/小間|こま|コマ|切り落|切落/,null,1],['豚ロース',pork,/ロース/,/かたロース|肩ロース/,1],['豚バラ',pork,/ばら|バラ/,/スペアリブ/,1],
-  ['豚肉（ほかの部位）',pork,/./],['鶏の手羽・骨付き',['chicken_breast','chicken_thigh','chicken_imp'],bone],['鶏肉（ほか）',['chicken_imp'],/./]]},
- {t:'卵・加工肉・米',rows:[
-  ['卵',['egg'],/./,null,1],['ウインナー・ソーセージ',['processed'],/ウイ?ンナー|ソーセージ|シャウエッセン|アルトバイエルン|香薫|マスターズ/,null,1],['生ハム',['processed'],/生ハム|ジャンボン/],
-  ['ハム',['processed'],/ハム(?!他)/,/カルパス/],['ベーコン',['processed'],/ベーコン/],['加工肉（ほか）',['processed'],/./],['米 5kg',['rice'],/./,null,1]]},
- {t:'魚',rows:[
-  ['刺身の盛り合わせ',sea,/盛合|盛り合|寿司種/],['鮭（切り身）',['fish_heat'],/鮭|さけ|サケ|サーモン/,null,1],['サーモン（刺身）',['fish_raw'],/サーモン|鮭/],['まぐろ',sea,/まぐろ|マグロ|鮪/],['かつお',sea,/かつお|カツオ|鰹/],
-  ['ぶり',sea,/ぶり|ブリ|はまち/],['さば',sea,/さば|サバ|鯖/],['たら',sea,/たら|タラ|鱈/,/たらば|たらこ/],['うなぎ',sea,/うなぎ|鰻/],['えび',sea,/えび|エビ|海老/],['かに',sea,/がに|かに|カニ|蟹/],['ほかの魚・貝',sea,/./]]},
- {t:'野菜・くだもの',price:1,n:'野菜は売り方（1個・1袋・100g）が店で違うので、単純に値段が一番低い物を出しています。',rows:[
-  ['じゃがいも',veg,/じゃがいも|じゃが芋/],['玉ねぎ',veg,/玉ねぎ|たまねぎ|玉葱/],['にんじん',veg,/にんじん|人参/],['大根',veg,/大根|だいこん/],['白菜',veg,/白菜/],['キャベツ',veg,/キャベツ/],['ねぎ',veg,/長ねぎ|ながねぎ|長葱|青ねぎ/],
-  ['ほうれん草・小松菜',veg,/ほうれん|小松菜/],['レタス',veg,/レタス|リーフ/],['ブロッコリー',veg,/ブロッコリー/],['ミニトマト',veg,/ミニトマト/],['トマト',veg,/トマト/,/ミニトマト/],['きゅうり',veg,/きゅうり/],['なす',veg,/なす/],['ピーマン',veg,/ピーマン/],
-  ['かぼちゃ',veg,/かぼちゃ/],['さつまいも',veg,/さつまいも|さつま芋/],['れんこん',veg,/れんこん/],['きのこ',veg,/しめじ|えのき|しいたけ|まいたけ|エリンギ/],['アボカド',veg,/アボカド/],['バナナ',veg,/バナナ/],['みかん',veg,/みかん/],['りんご',veg,/りんご/],['いちご',veg,/いちご/],['ほかの野菜・くだもの',veg,/./]]}];
-SECS.forEach(s=>s.rows.forEach(r=>r.deals=[]));
-DATA.deals.forEach(d=>{const k=d.cat==='other'?d.kind:d.cat;
-  for(const s of SECS){let hit=false;
-    for(const r of s.rows){if(!r[1].includes(k)||!r[2].test(d.item)||(r[3]&&r[3].test(d.item)))continue;
-      if(hit&&/^(ほか|.*（ほか)/.test(r[0]))continue;
-      r.deals.push(d);hit=true;if(!(s.price?/[／・]/:/／/).test(d.item))break}
-    if(hit)break}});
-// 比べ方：0＝100g当り（卵・米は1つの値段）、1＝1切当り、2＝パックの値段
-const basis=(d,s)=>s.price?0:d.unit!=null||DATA.cats[d.cat].per==='pack'&&d.cat!=='other'?0:d.pcTax!=null?1:2;
-const val=(d,s)=>s.price?d.tax:basis(d,s)===1?d.pcTax:basis(d,s)===2?d.tax:d.unitTax??d.tax;
-const per=(d,s)=>s.price?d.size.replace(/当り$/,''):basis(d,s)===1?'1'+d.pcs:basis(d,s)===2?d.size:d.cat==='egg'?(d.item.match(/\d+個/)||['10個'])[0]:d.cat==='rice'?'5kg':'100gあたり';
-const exact=(d,s)=>Math.abs(val(d,s)-d.tax)<.1;
-const num=(d,s)=>Math.floor(val(d,s)+.001).toLocaleString();
+// 品の並びと振り分けは data/items.json、値段の比べ方といつもの値段は tools/build.py で決める
+const SECS=DATA.items.map((s,i)=>({...s,rows:s.rows.map((r,j)=>({...r,deals:DATA.deals.filter(d=>d.rows&&d.rows.some(x=>x[0]===i&&x[1]===j)).map(d=>{const u=d.u[d.rows.findIndex(x=>x[0]===i&&x[1]===j)];return{...d,u,fixed:d.level,level:Math.max(d.level,u.lv)}})}))}));
+const f0=v=>Math.floor(v+.001).toLocaleString();
+const exact=d=>Math.abs(d.v-d.tax)<.1;
+const num=d=>f0(d.v);
 function rowsOf(r,s,day){
-  const a=r.deals.filter(d=>on(d,day)&&!ended(d,day)).sort((x,y)=>basis(x,s)-basis(y,s)||val(x,s)-val(y,s)||x.tax-y.tax);
+  const a=r.deals.filter(d=>on(d,day)&&!ended(d,day)).sort((x,y)=>x.b-y.b||x.v-y.v||x.tax-y.tax);
   return a.filter(d=>!(d.item.includes('／')&&a.some(x=>x!==d&&!x.item.includes('／')&&x.tax===d.tax&&x.from===d.from&&x.stores.join()===d.stores.join())));
 }
 const top1=(r,s,day)=>rowsOf(r,s,day).find(d=>!d.unverified);
 const cond=d=>d.note&&/以上の買い物|先着|限定/.test(d.note)?'<span class="badge unv">条件あり</span>':'';
+// いつもの特売価格との差。記録が足りない品には何も出さない
+function usualLine(d){const u=d.u;if(!u.avg||d.unverified)return'';const x=Math.round((1-d.v/u.avg)*100);
+  return`<div class="us${x>=3?' low':''}">${u.rec?'<span class="badge hot">過去最安</span> ':''}いつもの特売 ${f0(u.avg)}円${x>=3?`より${x}%安い`:x<=-3?`より${-x}%高い`:'とほぼ同じ'}</div>`}
+const wk=w=>md(w)+'の週';
+function record(a,t){
+  const ks=[...new Set(a.filter(d=>d.b===t.b).map(d=>d.u.k))].filter(k=>DATA.hist[k]).slice(0,3);if(!ks.length)return'';
+  return`<div class="rec"><b>週ごとの最安の記録</b>${ks.map(k=>{const[,c,p]=k.split('|'),h=DATA.hist[k],past=h.filter(x=>x[0]<=TODAY);
+    return past.length?`<div>${c==='pork_dom'?'国産 ':c==='pork_imp'?'外国産 ':''}${esc(p)}：${past.slice(-6).map(x=>`${wk(x[0])} ${f0(x[1])}円`).join(' → ')}</div>`:''}).join('')}${t.u.avg?'':`<div class="muted">前の記録は${t.u.n}週分。${DATA.usual.weeks}週分たまると「いつもより安いか」が出ます。</div>`}</div>`}
 function itemRow(r,s,day){
   const a=rowsOf(r,s,day),b=top1(r,s,day);
-  let n,nd;[add(day,1),add(day,2)].forEach(x=>{const d=top1(r,s,x);if(d&&(!b||basis(d,s)===basis(b,s)&&val(d,s)<val(b,s))&&(!n||basis(d,s)===basis(n,s)&&val(d,s)<val(n,s))){n=d;nd=x}});
+  let n,nd;[add(day,1),add(day,2)].forEach(x=>{const d=top1(r,s,x);if(d&&(!b||d.b===b.b&&d.v<b.v)&&(!n||d.b===n.b&&d.v<n.v)){n=d;nd=x}});
   const i=DAYS.indexOf(nd),when=i>0?LABEL[i]:mdw(nd||day);
-  const next=n&&(!s.price||!b||per(n,s)===per(b,s))?`<div class="next">${when}${b?'もっと安い':'あり'}：${per(n,s)} ${num(n,s)}円 ${esc(stores(n.stores))} ${cond(n)}</div>`:'';
-  if(!b&&!a.length)return r[4]||next?`<div class="it none"><div><div class="nm">${r[0]}</div>${next}</div><div class="pr">${LABEL[DAYS.indexOf(day)]}の特売なし</div></div>`:'';
-  const t=b||a[0],pc=basis(t,s)===0&&!s.price&&!/^ほか/.test(r[0])&&a.find(d=>basis(d,s)===1&&d.pcs==='切');
-  return`<details class="it${t.level?' is-hot':''}"><summary><div><div class="nm">${r[0]}${t.level?` <span class="badge hot">${FIRE[t.level]}</span>`:''}</div><div class="st">${esc(stores(t.stores))}</div><div class="ds">${esc(t.item)}${exact(t,s)?'':` <b>${esc(t.size)} ${num({...t,unit:null,pcTax:null},{price:1})}円</b>`} ${t.unverified?'<span class="badge unv">前回の記録・今回は未確認</span>':cond(t)}</div>${pc?`<div class="ds">切り身1切なら 約${num(pc,s)}円（${esc(stores(pc.stores))}）</div>`:''}${next}</div><div class="pr"><b>${num(t,s)}</b><i>円</i><small>${esc(per(t,s))}</small></div></summary><div class="all">${a.map(d=>`<div class="r"><div><div class="s">${esc(stores(d.stores))} ${HOT[d.level]}</div><div class="ds">${esc(d.item)}・${esc(d.size)}</div><div class="ds">${term(d)}${d.note?'・'+esc(d.note):''}${d.unverified?' <span class="badge unv">前回の記録・今回は未確認</span>':''}</div></div><div class="p">${exact(d,s)?'':'約'}${num(d,s)}円<small>${esc(per(d,s))}</small><small>${exact(d,s)?'':`売値${yen(d.tax)}・`}税抜${yen(d.price)}</small></div></div>`).join('')}</div></details>`;
+  const next=n&&(!s.price||!b||n.per===b.per)?`<div class="next">${when}${b?'もっと安い':'あり'}：${esc(n.per)} ${num(n)}円 ${esc(stores(n.stores))} ${cond(n)}</div>`:'';
+  if(!b&&!a.length)return r.always||next?`<div class="it none"><div><div class="nm">${r.t}</div>${next}</div><div class="pr">${LABEL[DAYS.indexOf(day)]}の特売なし</div></div>`:'';
+  const t=b||a[0],pc=t.b===0&&!s.price&&!/^ほか/.test(r.t)&&a.find(d=>d.b===1&&d.pcs==='切');
+  return`<details class="it${t.level?' is-hot':''}"><summary><div><div class="nm">${r.t}${t.level?` <span class="badge hot">${FIRE[t.level]}</span>`:''}</div><div class="st">${esc(stores(t.stores))}</div><div class="ds">${esc(t.item)}${exact(t)?'':` <b>${esc(t.size)} ${f0(t.tax)}円</b>`} ${t.unverified?'<span class="badge unv">前回の記録・今回は未確認</span>':cond(t)}</div>${pc?`<div class="ds">切り身1切なら 約${num(pc)}円（${esc(stores(pc.stores))}）</div>`:''}${usualLine(t)}${next}</div><div class="pr"><b>${num(t)}</b><i>円</i><small>${esc(t.per)}</small></div></summary><div class="all">${a.map(d=>`<div class="r"><div><div class="s">${esc(stores(d.stores))} ${HOT[d.level]}</div><div class="ds">${esc(d.item)}・${esc(d.size)}</div><div class="ds">${term(d)}${d.note?'・'+esc(d.note):''}${d.unverified?' <span class="badge unv">前回の記録・今回は未確認</span>':''}</div>${d.u.sa?`<div class="ds">この店のいつもの特売 ${f0(d.u.sa)}円（${d.u.sn}週の平均）</div>`:''}</div><div class="p">${exact(d)?'':'約'}${num(d)}円<small>${esc(d.per)}</small><small>${exact(d)?'':`売値${yen(d.tax)}・`}税抜${yen(d.price)}</small></div></div>`).join('')}${record(a,t)}</div></details>`;
 }
 const items=day=>SECS.map(s=>{const x=s.rows.map(r=>itemRow(r,s,day)).join('');return x?`<section><h2 class="sec">${s.t}</h2><div class="list">${x}</div>${s.n?`<p class="muted" style="margin:4px 4px 0">${s.n}</p>`:''}</section>`:''}).join('');
 // ---- そのほかの章 ----
