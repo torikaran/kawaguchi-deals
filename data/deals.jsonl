@@ -236,7 +236,7 @@
 {"cat": "other", "stores": ["top-yanagisaki"], "item": "CGC サラダチキン各種", "size": "よりどり3点", "price": 500, "tax": 540, "from": "2026-12-19", "to": "2026-12-22", "note": "1点本体179円（税込193.32円）", "kind": "日配・その他", "by": "gemini"}
 {"cat": "chicken_thigh", "stores": ["belc-nakaaoki", "belc-maekawa"], "item": "国産銘柄鶏 骨付きもも肉（解凍品）", "size": "1本", "price": 399, "tax": 431, "from": "2026-12-21", "to": "2026-12-22", "per": "1本", "by": "gemini"}
 {"cat": "processed", "stores": ["belc-nakaaoki", "belc-maekawa"], "item": "ノルレイク ジャンボン・セック（フランス産）", "size": "50g", "price": 399, "tax": 431, "g": 50, "from": "2026-12-21", "to": "2026-12-22", "by": "gemini"}
-{"cat": "fish_raw", "stores": ["belc-nakaaoki", "belc-maekawa"], "item": "かつお赤身（解凍）（太平洋産）", "size": "100g当り", "price": 259, "tax": 280, "g": 100, "from": "2026-12-21", "to": "2026-12-22", "by": "gemini"}
+{"cat": "fish_raw", "stores": ["belc-nakaaoki", "belc-maekawa"], "item": "かつお赤身（解凍）（太平洋産）", "size": "100g当り", "price": 259, "tax": 280, "g": 100, "from": "2026-12-21", "to": "2026-12-22", "by": "gemini", "note": "チラシに「刺身用」の表記なし"}
 {"cat": "processed", "stores": ["belc-nakaaoki", "belc-maekawa"], "item": "ベストプライス 生ハムロース", "size": "110g", "price": 299, "tax": 323, "g": 110, "from": "2026-12-21", "to": "2026-12-22", "by": "gemini"}
 {"cat": "other", "stores": ["belc-nakaaoki", "belc-maekawa"], "item": "無頭バナメイえび（養殖・解凍）（インド産など）", "size": "100g当り", "price": 199, "tax": 215, "from": "2026-12-21", "to": "2026-12-22", "kind": "魚介", "by": "gemini"}
 {"cat": "other", "stores": ["belc-nakaaoki", "belc-maekawa"], "item": "ピーマン（袋）（宮崎県産など）", "size": "1袋", "price": 139, "tax": 150, "from": "2026-12-21", "to": "2026-12-22", "kind": "野菜", "by": "gemini"}

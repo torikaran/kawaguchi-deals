@@ -7,11 +7,17 @@
 
 ## 更新の手順
 
-1. `bash tools/update.sh`（チラシの取得・文字起こし・新しい画像の一覧）
-2. 新しい画像を見て、`data/deals.jsonl` と `data/events.jsonl` に行を足す
-3. `bash tools/publish.sh`（点検して公開。値段がその店のチラシに無い・ジャパンミートの豚肉・税計算の違い・前の行の書き換えがあると止まる）
+`bash tools/auto.sh` の1つだけ（1〜3分）。中では次の順に動き、記録は `cache/log/` に残る。
 
-AIに頼む時は `GEMINI.md` を読ませる。
+| 順 | 道具 | やること |
+|---|---|---|
+| 1 | `fetch.py`・`ocr.py` | チラシを取り、文字にする |
+| 2 | `gemini_read.py` | 新しい画像だけをGemini（`agy`、gemini-helium-medium）が読む。画像だけの使い捨てフォルダを見せ、返事の文字だけを受け取る |
+| 3 | `merge.py` | 検査して `data/` に足す。おかしい物は足さず、`cache/<日付>/保留.txt` に書く |
+| 4 | `publish.sh` | もう一度点検し、全部通った時だけ公開する |
+
+Claudeの役目は見張りと直しだけ：止まった時（Macに通知が出る）、`保留.txt` が多い時、チラシの掲載先が変わった時。画像はまとめて読まず、記録と保留だけを見る。
+Geminiの正しさ：2026-12-20、5チェーン12枚で、画像で確かめた順位の品の値段がすべて一致（違いは、掲載が前の晩に始まる号の開始日が1日早い3件。題の日付を渡して直した）。
 
 ## 決まり
 
@@ -25,7 +31,7 @@ AIに頼む時は `GEMINI.md` を読ませる。
 
 ## データの書き方（`data/deals.jsonl`、1行に1つ）
 
-`cat` 分類（`data/criteria.json` の名前）／`stores` 店（`tools/stores.json` の id）／`item` 商品・部位・産地／`size` 容量／`price` 税抜／`tax` 税込（チラシの表記どおり）／`g` 100g単価を出すための重さ／`from` `to` 期間／`until` その日の終わる時刻（朝市など）／`note` 条件／`unverified` 今回のチラシで確かめていない物／`kind` 目玉の種類（`cat` が `other` の時）
+`cat` 分類（`data/criteria.json` の名前）／`stores` 店（`tools/stores.json` の id）／`item` 商品・部位・産地／`size` 容量／`price` 税抜／`tax` 税込（チラシの表記どおり）／`g` 100g単価を出すための重さ／`from` `to` 期間／`until` その日の終わる時刻（朝市など）／`note` 条件／`unverified` 今回のチラシで確かめていない物／`by` 読んだ者（`gemini`）／`kind` 目玉の種類（`cat` が `other` の時）
 
 🔥の基準（税抜）は `data/criteria.json` の `hot`（🔥激アツ）と `super`（🔥🔥超特大）です。
 
