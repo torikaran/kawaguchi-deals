@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """対象店のチラシ一覧と画像を集める。 python3 -I tools/fetch.py
+店の追加.txt に書いた店だけを試す時は python3 -I tools/fetch.py --check （記録は書き換えない）
 出るもの: cache/<今日>/index.json（店ごとのチラシ・期間・画像）、cache/img/（画像。同じURLは取り直さない）
-取得を断っているサイト（トクバイ・業務スーパー公式・セイムス公式など）には行かない。"""
-import json,re,subprocess,hashlib,datetime,html,time,pathlib,urllib.parse,threading,tempfile,os
+取得を断っているサイト（トクバイ・業務スーパー公式・セイムス公式など）には行かない。どの店も allowed() で robots.txt を見る。"""
+import json,re,sys,subprocess,hashlib,datetime,html,time,pathlib,urllib.parse,urllib.robotparser,threading,tempfile,os
 from concurrent.futures import ThreadPoolExecutor
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 JST=datetime.timezone(datetime.timedelta(hours=9)); NOW=datetime.datetime.now(JST); TODAY=NOW.date()
@@ -87,14 +88,72 @@ def comodi(key):
         for x in re.finditer(r'data-flyer="([^"]+)"(?:\s+data-flyer-back="([^"]*)")?.*?<p class="flyer-period">([^<]*)</p>',b,re.S):
             out.setdefault((x.group(1),x.group(3)),dict(title=x.group(3),start=None,end=None,images=[u for u in x.group(1,2) if u]))
     return list(out.values())
-SRC=dict(delish=delish,shufoo=shufoo,yaoko=yaoko,aeon=aeon,ok=ok,comodi=comodi)
+# ---- 店の追加.txt で足した店 ----
+ROBOT={}
+def allowed(url):
+    """サイトの決まり（robots.txt）で、一般の自動取得かClaudeの取得が断られていれば False"""
+    u=urllib.parse.urlsplit(url); k=f'{u.scheme}://{u.netloc}'
+    if k not in ROBOT:
+        rp=urllib.robotparser.RobotFileParser()
+        try: t=get(k+'/robots.txt')
+        except RuntimeError: t=''                      # 決まりのファイルが無いサイト
+        rp.parse([] if t.lstrip()[:1]=='<' else t.splitlines()); ROBOT[k]=rp
+    return all(ROBOT[k].can_fetch(a,url) for a in('*','ClaudeBot','Claude-User','Claude-Web','anthropic-ai'))
+class Refused(Exception): pass
+def size(p):
+    r=subprocess.run(['sips','-g','pixelWidth','-g','pixelHeight',str(p)],capture_output=True,text=True).stdout; m=re.findall(r'pixel\w+: (\d+)',r)
+    return tuple(map(int,m)) if len(m)==2 else (0,0)
+def page(url):
+    """どのサイトでも：ページの中から、チラシらしい大きな画像を探す"""
+    if not allowed(url): raise Refused
+    t=get(url); ti=html.unescape((re.findall(r'<title[^>]*>([^<]*)',t) or [''])[0]).strip(); c=[]
+    for m in re.finditer(r'["\'(]([^"\'()\s<>]+?\.(?:jpe?g|png|webp)(?:\?[^"\'()\s<>]*)?)["\')]',t,re.I):
+        u=urllib.parse.urljoin(url,html.unescape(m[1]).replace('\\/','/')); near=t[max(0,m.start()-200):m.end()+200]
+        if u not in [x for _,x in c]: c.append((0 if re.search(r'チラシ|ちらし|flyer|chirashi|tirashi|leaflet|tokubai',m[1]+near,re.I) else 1,u))
+    big=[]; no=0
+    for k,u in sorted(c,key=lambda x:x[0])[:30]:
+        if not allowed(u): no+=k==0; continue
+        p=IMG/(hashlib.md5(u.encode()).hexdigest()[:10]+re.search(r'\.(webp|jpg|jpeg|png)',u.split('?')[0],re.I).group(0))
+        try: p.exists() or get(u,p)
+        except RuntimeError: continue
+        w,h=size(p)
+        if min(w,h)>=700 and max(w,h)>=1000 and max(w,h)/min(w,h)<=2.2: big.append((k,u))
+        elif p.exists(): p.unlink()
+    if any(k==0 for k,_ in big): big=[x for x in big if x[0]==0]     # 「チラシ」と書いてある画像があれば、それだけにする
+    if not big and no: raise RuntimeError('チラシの画像の置き場所が、自動取得を断っている')
+    if not big: raise RuntimeError('このページに、チラシの画像が見つからない'+('（PDFのチラシにはまだ対応していない）' if re.search(r'\.pdf',t,re.I) else ''))
+    return [dict(title='チラシのご案内 '+ti[:40],start=None,end=None,images=[u for _,u in big[:8]])]
+def added():
+    """店の追加.txt を読み、tools/stores.json に合わせる"""
+    P=ROOT/'tools/stores.json'; S=json.loads(P.read_text()); before=json.dumps(S); T=ROOT/'店の追加.txt'; want={}
+    for n,l in enumerate(T.read_text().splitlines() if T.exists() else [],1):
+        l=l.strip().replace('｜','|')
+        if not l or l[0] in '#＃': continue
+        v=[x.strip() for x in l.split('|')]
+        if len(v)<2 or not v[0] or not re.match(r'https?://[^/\s]+',v[1]): print(f'！ 店の追加.txt {n}行目：「店の名前 | URL」の形になっていない：{l}'); continue
+        if m:=re.search(r'chirashi\.delishkitchen\.tv/shops/([\w-]{20,})',v[1]): s=('delish',m[1])
+        elif m:=re.search(r'shufoo\.net/pntweb/shopDetail/(\d+)',v[1]): s=('shufoo',m[1])
+        else: s=('page',v[1])
+        want[re.sub(r'\s+',' ',v[0])]=(*s,v[1],'drug' if 'ドラッグ' in ''.join(v[2:]) else 'super')
+    for s in S:
+        w=want.pop(s['name'],None)
+        if w:                                                     # 前からある店（確認不可だった店など）のURLを足した・変えた
+            if 'was' not in s and not s.get('added'): s['was']={k:s.get(k) for k in('src','key','reason')}
+            s.update(src=w[0],key=w[1],url=w[2],off=False)
+        elif s.get('was'): s.update(s.pop('was')); s.pop('url',None); s.pop('off',None)
+        elif s.get('added'): s['off']=True                        # 行を消した店。過去の記録のため、名前だけ残す
+    for n,(a,b,u,g) in want.items(): S.append(dict(id='add-'+hashlib.md5(n.encode()).hexdigest()[:8],name=n,group=g,src=a,key=b,url=u,added=True,off=False))
+    if json.dumps(S)!=before: P.write_text('[\n'+',\n'.join(' '+json.dumps(s,ensure_ascii=False,separators=(',',':')) for s in S)+'\n]\n')
+    return [s for s in S if not s.get('off')]
+SRC=dict(page=page,delish=delish,shufoo=shufoo,yaoko=yaoko,aeon=aeon,ok=ok,comodi=comodi)
 NOISE=re.compile(r'年末年始営業|営業時間|当選|予約|募集|アーカイブ|ヘアカラー|お寿司はTOP')
 
 def one(s):
     e=dict(id=s['id'],name=s['name'],group=s['group'],flyers=[],error=s.get('reason')); log=[]
+    if s.get('url') and not allowed(s['url']): e['error']='サイトがAIの自動取得を断っているため'; return e,f"× {s['name']} {e['error']}（{s['url']}）"
     if not s['src']: return e,'× '+s['name']+' '+s['reason']
     try: fl=SRC[s['src']](s['key'])
-    except Exception as x: e['error']=f'取得に失敗（{x}）'; return e,f"！ {s['name']} {x}"
+    except Exception as x: e['error']=f'取得に失敗（{re.sub(chr(32)+"https?://.*","",str(x))}）'; return e,f"！ {s['name']} {x}"
     for f in fl:
         ds=title_dates(f['title'])
         a=datetime.date.fromisoformat(f['start'][:10]) if f['start'] else (ds[0] if ds else None)
@@ -103,9 +162,10 @@ def one(s):
         f['from'],f['to']=str(a) if a else None,str(b or (a+datetime.timedelta(6) if a and s['src']=='ok' else a) or '') or None
         f['keep']=not NOISE.search(f['title']); f['files']=[]
         # main＝値段を読むチラシ（短い期間のもの・食品やクーポンのもの）
-        f['main']=f['keep'] and bool((a and b and (b-a).days<=8 and s['group']=='super') or MAIN.search(f['title']))
+        f['main']=f['keep'] and bool((s.get('url') and s['group']=='super' and not(a and b and (b-a).days>14)) or (a and b and (b-a).days<=8 and s['group']=='super') or MAIN.search(f['title']))
         for u in f['images'] if f['keep'] else []:
-            p=IMG/(hashlib.md5(u.encode()).hexdigest()[:10]+re.search(r'\.(webp|jpg|jpeg|png)',u.split('?')[0]).group(0))
+            if not allowed(u): e['error']='チラシの画像の置き場所が、自動取得を断っているため'; continue     # どの店も同じ決まりで見る（2026-12-21）
+            p=IMG/(hashlib.md5(u.encode()).hexdigest()[:10]+re.search(r'\.(webp|jpg|jpeg|png)',u.split('?')[0],re.I).group(0))
             if not p.exists():
                 try: get(u,p)
                 except RuntimeError as x:
@@ -113,14 +173,19 @@ def one(s):
                     log.append(f'   ！{x}'); continue
             f['files'].append(p.name)
         e['flyers'].append(f)
+    if e['error']: e['flyers']=[]; return e,f"× {s['name']} {e['error']}"
     if not any(f['main'] for f in e['flyers']): e['error']='今日〜明後日に有効な、値段の載ったチラシの掲載が無い'
     log.insert(0,('○ ' if not e['error'] else '－ ')+s['name']+' | '+' / '.join(f"{f['title'][:26]}({len(f['files'])})" for f in e['flyers'] if f['main']))
     return e,'\n'.join(log)
 MAIN=re.compile(r'お買得情報|100品|家計応援祭|商品情報紙|チラシ掲載中|チラシのご案内|ピックアップ|特売|週目|【食品】|【冷凍食品|クーポン【表紙】|15％OFF|^12/16号|お客さま感謝デー|大感謝祭|ポイント大還元')
-stores=json.loads((ROOT/'tools/stores.json').read_text())
+stores=added(); CHECK='--check' in sys.argv
+if CHECK:
+    stores=[s for s in stores if s.get('url')]
+    if not stores: sys.exit('店の追加.txt に、まだ店が書かれていない')
 with ThreadPoolExecutor(8) as ex: res=list(ex.map(one,stores))
 index=[e for e,_ in res]
 for _,l in res: print(l)
+if CHECK: sys.exit(0)
 (DAY/'index.json').write_text(json.dumps(index,ensure_ascii=False,indent=1))
 # 店ごとの「どの日のチラシまで出ているか」（公開ページの「確認できなかった店」に使う）
 (ROOT/'data/coverage.json').write_text(json.dumps(dict(checked=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime('%Y-%m-%d %H:%M'),

@@ -53,7 +53,7 @@ def read(name):
     with tempfile.TemporaryDirectory(prefix='tokubai_') as t:
         d=Path(t); n=tiles(name,d); tx=R/f'cache/txt/{name}.txt'
         (d/'text.txt').write_text(tx.read_text() if tx.exists() else '')
-        p=PROMPT.format(n=n,store=e[1],title=e[2],a=start(e[2],e[3]),b=e[4],today=DAY.name)
+        p=PROMPT.format(n=n,store=e[1],title=e[2],a=start(e[2],e[3]) or '不明',b=e[4] or '不明',today=DAY.name)
         for k in range(2):
             try: r=subprocess.run([AGY,'-p',p,'--model',A.model,'--sandbox','--print-timeout','240s'],cwd=d,capture_output=True,text=True,timeout=260,stdin=subprocess.DEVNULL)
             except subprocess.TimeoutExpired: err='時間切れ'; continue
